@@ -67,3 +67,14 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 - Nouveaux outils au râtelier : `ciseau`, `plaqueV`, `lanceJ`. Tout `k:` d'une étape `place` doit exister dans `GESTE`.
 - La bibliothèque du séjour est passée à droite de l'entrée du couloir, l'escalier est à sa place.
 - Essais : `joueur-lot7.js`, `casque-lot7.js`, `marche7.js` (monter et descendre l'escalier), `fin7.js` (photos). Les « COINCE » vis 0.92, marteau 0.50 et scie 0.00 viennent de la main immobile de l'essai.
+
+## Bugs du joueur : sacoche, murs, engins, pignons, prises, godet (28 décembre 2026)
+- `taille` : joueur assis remis à hauteur debout (menu « Jouer assis ou debout »). `accB()` : accroupi borné, l'œil reste vers 93 cm. `sacoche.pas` : la sacoche reste à la hanche, en arrière du regard.
+- `garde7` : la tête ne passe plus dans un mur, même en marchant pour de vrai. `bute` : outils tenus et mains butent sur murs, sols, planchers, tables, meubles, lisses d'échafaudage (`BX` = boîtes, relues toutes les 2,5 s). Les longues pièces portées, elles, passent encore à travers. `bute.meuble` : on contourne les meubles.
+- Engins : `gene7(e)` = gêne totale (murs, trous, bassin, arbres, autres engins), `bouge7` = avancer en glissant, `mur7` = bras contre un mur, `abord` = distance à la carrosserie, `pied7` = descendre du côté libre, `remise()` = parking derrière à gauche (à partir de la pergola), `ramene()` = menu « Garer les engins ». `charge7` : deux big-bags à lever hors mission. `engins.js` vérifie qu'on peut monter et rouler à chaque étape (sauf 3 étapes dans les combles).
+- L'atelier (table, outils, ciment, panneaux) a reculé de 5 m à gauche et 3 m vers la rue ; fermettes et palettes de tuiles plus loin de la maison.
+- `ech.TRe` : échafaudage à treuil des pignons (manivelle = monter, frein rouge = descendre). `ech.niveau(x,z)` = hauteur du plancher à cet endroit.
+- `app7` : boîte dans la plaque (profondeur calculée dans le shader), mécanisme, plaque. Ordre : « Trous des prises » (percer, boîte, griffes, fils en attente) → peinture → « Brancher » (mécanisme vissé) → « Plaques des prises » (nouvelle étape).
+- Godet : étroit pour les tranchées, large pour décaper (`taille7`), creuse une bande de sa largeur (`JA.bande`, `bandePF`), la terre remplit le fond (`terreG`) et coule quand on penche (`vide`).
+- Une pièce posée tourne depuis la main (`q0`, `q1` dans `fly`). Descentes de gouttière raccordées à la naissance.
+- Essais : `controle.js` (objets dans les yeux, gestes trop hauts), `engins.js`, `mursv.js`, `meub.js`, `yeux.js`, `balade.js`, `godet.js`, `pig.js`, `pr.js`, `vues.js` (vue du dessus).
