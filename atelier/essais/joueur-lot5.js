@@ -12,6 +12,6 @@ await p.evaluate(()=>{const g=__g;
  return o.concat('gestes '+n+' prog '+s.prog().toFixed(3)).join('\n  ')};
 });
 const E2=async(n,f)=>{try{console.log(n,await p.evaluate(f))}catch(e){console.log(n,'ERREUR',e.message.slice(0,500))}};
-const T1=['Tracer les cloisons','Ruban sur le kraft','Membrane du plafond','Laine dans les cloisons',"Baguettes d'angle",'Treillis aux angles','Volets battants',"Ballon d'eau chaude",'Étanchéité de la douche','Faïence de la douche','Poser la douche','Barres de seuil','Plinthes','Trappe des combles','Mettre en route le chauffage'];
+const T1=['Tracer les cloisons','Ruban sur le kraft','Membrane du plafond','Laine dans les cloisons',"Baguettes d'angle",'Treillis aux angles','Volets roulants',"Ballon d'eau chaude",'Étanchéité de la douche','Faïence de la douche','Poser la douche','Barres de seuil','Plinthes','Trappe des combles','Mettre en route le chauffage'];
 for(const n of T1)await E2(n,`(()=>{const g=__g;for(let i=0;i<200;i++)g.step(.05);g.go(${JSON.stringify(n)});g.step(.02);const s=g.ST[g.si];if(s.t!=${JSON.stringify(n)})return 'PAS LA BONNE '+s.t;if(s.LT)return s.LT().length+' '+tour(60);const c=g.livraison.st==s;if(g.livraison.et!='dech')g.livre();g.step(.02);return s.L.length+' pièces '+joue(s.t=='Plinthes'?320:170)+' -> '+g.ST[g.si].t})()`);
 process.exit()

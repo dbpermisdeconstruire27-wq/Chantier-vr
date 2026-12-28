@@ -10,7 +10,7 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 
 ## Repères du code
 - Maison centrée en 0. W=7.25, D=4.75 (axes des murs), F=.22 (dalle), garage `GA`, faîtage du garage `GM`.
-- `PIECES`, `CL` (cloisons), `OP` (ouvertures), `PASS` (passages), `PIN` (portes intérieures), `PANS` (toit), `ST` (168 étapes), `place()` (étapes à pièces), `ech` (échafaudages intérieur et extérieur, échelles), `vie` (interrupteurs, robinets), `epreuve`, `tension`, `visite`, `homme()` (personnage), `fonte` (regroupe ce qui est fini pour alléger l'affichage), `plan` (table à plans).
+- `PIECES`, `CL` (cloisons), `OP` (ouvertures), `PASS` (passages), `PIN` (portes intérieures), `PANS` (toit), `ST` (170 étapes), `place()` (étapes à pièces), `ech` (échafaudages intérieur et extérieur, échelles), `vie` (interrupteurs, robinets), `epreuve`, `tension`, `visite`, `homme()` (personnage), `fonte` (regroupe ce qui est fini pour alléger l'affichage), `plan` (table à plans).
 
 - Bloc « vrais gestes » juste avant `ST` : `gestes` (suite de petits gestes), `avance` (en casque, le mouvement de la main fait avancer), `defauts` (ce que le joueur a mal fait, gardé en mémoire), `pvc` (tube : à blanc, trait, coupe, bavures, colle, emboîter, pente), `essaiEvac`, `apresEau`, `apresElec`, `prisesE`/`brancher`, `poids`, `propre` (chutes, poussière, balai), `aspire`/`cuveA` (aspirateur : avant le TMS, avant le carrelage, avant le parquet ; essai `aspirateur.js`), `jour` (heure, pluie, séchage, panneau), `brume`.
 - Bloc suivant : `metre` (graduation à lire, sans chiffre donné), `poste` (tréteaux de coupe), `surMesure` (pièce à mesurer et couper), `batt` (visseuse et perceuse, chargeur), `rallonge` (aspirateur, scie radiale), `gachee` (colle, joint : durcit avec le temps), `joints`, `proteger`/`deproteger`, `choix` (panneau de matériaux, gardé en mémoire), `affleure` (carreau ou dalle qui dépasse), `terrasse`, `allee`, `cloture`, `planter`, `semer`, `herbeU` (herbe qui pousse).
@@ -23,7 +23,7 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 - Pas de budget ni de commandes payantes, pas de contrôles officiels (étanchéité, Consuel), pas de retour un an après : refusé le 28 décembre 2026.
 - Pas de collègue de chantier : le joueur n'en veut pas (28 décembre 2026).
 - Réponses en français, courtes, mots simples, sans jargon. Prévenir à chaque mise en ligne. Dire que rien n'est essayé dans un vrai casque.
-- Vrais gestes pour chaque tâche, rien à distance ni à travers les murs, pièces une par une, vrais bruits, plan sur la table, méthode et normes françaises, jeu qui prend son temps, ni score ni chronomètre. Aucune vraie marque.
+- Vrais gestes pour chaque tâche, rien à distance ni à travers les murs (sauf les outils, qui arrivent par le téléphone : demandé le 28 décembre au soir), pièces une par une, vrais bruits, plan sur la table, méthode et normes françaises, jeu qui prend son temps, ni score ni chronomètre. Aucune vraie marque.
 - Mises à jour sur GitHub Pages seulement. Rien sur Netlify sans accord. Ne pas toucher à ses autres sites ni dépôts.
 - Maçonnerie : échafaudage à l'intérieur. Extérieur : couverture seulement.
 
@@ -94,3 +94,17 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 - VR : 72 images par seconde demandées, finesse 1,05 au départ, `mesure` allège l'herbe et les détails si l'image traîne.
 - Mesuré à la fin du chantier, devant la maison : 1768 dessins par image avant, 600 après ; avec les ombres, dans le séjour : 2425 avant, 845 après. Pas mesuré dans un vrai casque.
 - Essais : `mes.js` (nombre de dessins), `fus.js` (rien ne manque, rien en double), `vis.js` (photos ; `F=ancienne.html O=av` pour comparer), `rest.js` (ce qui reste dessiné à part). Un seul essai lourd à la fois (mémoire).
+
+## Mains, téléphone et grande liste du joueur (28 décembre 2026, soir)
+- **Outil collé** : `setHeld` doit être redemandé à chaque image (`tenuV`) ; ce que rien ne redemande disparaît. `vidange()` vide la main à chaque changement d'étape et à l'entrée en VR. Les pièces miniatures (`o0`…) ne sont plus montrées au casque.
+- **Poignée** : la main qui tient l'outil (`outils.tenant()`) le lâche toujours, ou l'accroche à la ceinture. La perche se met avec la poignée de l'autre main. `outils.c` = main de l'outil ; `mains7()` choisit la main pour les gestes à main nue. `gach7` = main dont la gâchette est appuyée.
+- **Main au mur** : simple rayon du poignet au bout des doigts (`bute.apres`), le bout des doigts touche le mur.
+- **Téléphone** (`tel`, bouton X) : arbre `ARB` (tout outil de `NOMO` doit y être), outil de l'étape (`besoin`), vider les mains, guide, réglages, sacoche, menu. La roue ne sert plus qu'à l'écran. Images des outils faites avant d'entrer dans le casque (`icone`).
+- Joystick enfoncé : court = accroupi, long = allongé (`accr=2`). Sacoche : `sacoche.regle('a'|'h'|'d',v)`.
+- Pelleteuse : bras haut/bas inversé, godet seul sur le côté. Manitou : repère `montre7`, consignes vues du siège `guide7`, la charge se remet droite près de sa place ; elle ne disparaît plus quand elle est loin.
+- Vis : `PROPREV` = étapes où elles disparaissent dès que la pièce est finie, `GARDEV` = étapes où elles restent.
+- Placard de l'entrée : grande porte à galandage dans `portesI`. Volets roulants : `volets()` (lames cachées par `setDrawRange`). Fenêtres de toit : `rampant` découpe aussi sur un joint de plaques. Escalier tourné de `ET.a0`. `ET.pas` = passage dans le toit pendant la laine soufflée.
+- Toit : `sousface` a des caissons d'angle et un couvre-joint le long des pignons ; gouttière remise dans le bon sens.
+- Nouvelle étape « Solivage du garage » (170 étapes). Piscine 9,2 m (`PI`), abri dans l'angle (`AB`), potager avancé (`POT7`), `remise()` le long de la haie gauche. Accès : talus `ju` autour des cailloux.
+- Panneau des matériaux retiré : le choix est au téléphone. Les meubles ne se prennent plus à la fin.
+- Essais : `lacher.js` (rien ne reste collé, toutes étapes), `telephone.js`, `prises.js`, `commandes.js`, `photo.sh '[["nom","étape",[oeil],[cible],angle,"code"]]'`.
