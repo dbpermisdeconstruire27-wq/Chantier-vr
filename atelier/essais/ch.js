@@ -1,0 +1,24 @@
+await p.evaluate(()=>{const g=__g;const D=g.cs[1],G=g.cs[0];g.xrOn=()=>{g.R.xr.isPresenting=true;for(const[c,h]of[[G,'left'],[D,'right']])c.src={handedness:h,gamepad:{axes:[0,0,0,0],buttons:[...Array(6)].map(()=>({pressed:false})),hapticActuators:[]}};g.setHand(D)};window.D=D;window.G=G;
+window.met=(c,q)=>{c.bon=null;c.position.copy(g.rig.worldToLocal(q.clone()));c.updateMatrix();c.updateMatrixWorld(true)};window.pas=(n,d=.02)=>{for(let i=0;i<n;i++)g.step(d)};window.ev=(c,t)=>c.dispatchEvent({type:t});
+window.doigtA=(c,w)=>{c.quaternion.identity();met(c,w);const q=c.localToWorld(g.v(0,-.01,-.085));met(c,w.clone().multiplyScalar(2).sub(q))};
+g.lib=(e,t)=>{const c=g.cam.clone(false);c.near=.03;c.position.set(...e);c.lookAt(...t);c.updateProjectionMatrix();c.updateMatrixWorld(true);const xx=g.R.xr.isPresenting;g.R.xr.isPresenting=false;g.R.shadowMap.needsUpdate=true;g.R.render(g.scene,c);g.R.xr.isPresenting=xx}});
+console.log(await p.evaluate(()=>{const g=__g;g.jump(g.ST.findIndex(s=>s.t=='Mise en eau'));g.xrOn();const s=g.ST[g.si],o=[];g.setV(-5.7,-.35,1.57,0);g.cam.position.set(0,1.5,0);pas(10);o.push(s.etatE().fu.map(f=>f.n));
+ for(let k=0;k<260;k++){const a=.5+.42*Math.sin(k*.35);const l=g.v(-6.35,.22+.38,-.35);const dir=g.v(Math.sin(1.2),0,Math.cos(1.2));const L0=g.v(0.12*Math.cos(1.2),0,-.12*Math.sin(1.2));doigtA(D,l.clone().add(L0).addScaledVector(dir,.62*Math.cos(a)).add(g.v(0,.62*Math.sin(a),0)));pas(1)}
+ o.push('pression '+s.etatE().p.toFixed(1));return JSON.stringify(o)}));
+await p.evaluate(()=>{__g.lib([-5.2,1.5,.6],[-6.6,.7,-.8])});await p.screenshot({path:D+'n_1.png'});
+console.log(await p.evaluate(()=>{const g=__g,s=g.ST[g.si],o=[];for(const f of s.etatE().fu){g.setV(f.p.x+(f.p.x<-6.8?.7:0),f.p.z-(f.p.z>4?.7:0)+(f.p.z<2&&f.p.x>-6?.7:0),0,0);pas(5);o.push('près '+(s.f?.f.n||'-'))}return JSON.stringify(o)}));
+await p.evaluate(()=>{const f=__g.ST[__g.si].etatE().fu[1];__g.lib([-6.3,1.6,f.p.z+.3],f.p.toArray())});await p.screenshot({path:D+'n_2.png'});
+console.log(await p.evaluate(()=>{const g=__g,s=g.ST[g.si];s.etatE().fu.forEach(f=>f.q=1);const o=[];for(let k=0;k<400&&s.etatE().p<6;k++){const a=.5+.42*Math.sin(k*.35);if(!k){g.setV(-5.7,-.35,1.57,0);pas(20)}doigtA(D,g.v(-6.35,.6,-.35).add(g.v(0.12*Math.cos(1.2),0,-.12*Math.sin(1.2))).addScaledVector(g.v(Math.sin(1.2),0,Math.cos(1.2)),.62*Math.cos(a)).add(g.v(0,.62*Math.sin(a),0)));pas(1)}met(D,g.v(-5,1,0));o.push('p '+s.etatE().p.toFixed(1));pas(480);o.push('prog '+s.prog().toFixed(2)+' étape '+g.ST[g.si].t);return o.join(' | ')}));
+console.log(await p.evaluate(()=>{const g=__g;g.jump(g.ST.findIndex(s=>s.t=='Mise sous tension'));g.xrOn();const s=g.ST[g.si],o=[];g.setV(1.66,3.85,Math.PI,0);g.cam.position.set(0,1.6,0);pas(10);const tap=q=>{doigtA(D,q);pas(3);met(D,g.v(1.66,1,3.9));pas(3)};for(const l of s.etatE().L)tap(g.v(l.x,l.p.position.y,l.z-.01));pas(20);const T=setTimeout;o.push('levés '+s.etatE().L.filter(l=>l.on).length+' prog '+s.prog().toFixed(2));return o.join()}));
+await p.waitForTimeout(400);
+await p.evaluate(()=>{__g.lib([1.66,1.75,4.0],[1.66,1.72,4.5])});await p.screenshot({path:D+'n_3.png'});
+console.log(await p.evaluate(()=>{const g=__g,s=g.ST[g.si],o=[];o.push('saute '+!!s.etatE().fd?.saute);pas(3);o.push('outil demandé '+g.manque);const f=s.suite();s.qf=1;g.ST[g.si].fi={p:f.p};
+ // réparer en passant par hold
+ g.R.xr.isPresenting=false;pas(2);s.aim(g.ray);s.hold(.1);g.xrOn();pas(2);const tap=(q,x,z)=>{doigtA(D,q);pas(3);met(D,g.v(x,1,z));pas(3)};const l=s.etatE().L.find(l=>!l.on);if(l)tap(g.v(l.x,l.p.position.y,l.z-.01),1.66,3.85);o.push('ligne '+g.vie.ligne);
+ for(const w of g.vie.SW){const q=w.p.getWorldPosition(g.v(0,0,0));g.setV(q.x,q.z,0,0);pas(3);tap(q,q.x+.5,q.z+.5)}o.push('lampes '+Object.values(g.vie.LA).filter(l=>l.vu).length+'/9 sw '+g.vie.SW.length);g.setV(1.66,3.85,Math.PI,0);pas(3);for(const d of s.etatE().L.filter(l=>l.k=='dif')){const b=s.doigts().find(q=>q.n=='Bouton test'&&q.k==d);tap(b.p,1.66,3.85);const a=d.on;tap(g.v(d.x,d.p.position.y,d.z-.01),1.66,3.85);o.push('test '+a+'→'+d.on)}o.push('prog '+s.prog().toFixed(2));return o.join(' | ')}));
+await p.evaluate(()=>{pas(30);__g.setV(-3,3,0,0);pas(3);__g.lib([-1.6,1.6,2.9],[-.7,1.2,1.6])});await p.screenshot({path:D+'n_4.png'});
+console.log(await p.evaluate(()=>{const g=__g;g.jump(g.ST.findIndex(s=>s.t=='Maison terminée'));const o=[];pas(5);for(const t of g.vie.TR){const q=t.p.localToWorld(t.h.clone());g.setV(q.x+.3,q.z+.3,0,0);pas(3);doigtA(D,q);pas(4);met(D,g.v(q.x+.6,1,q.z+.6));pas(3);o.push(t.n+' '+t.on)}return o.join()}));
+await p.evaluate(()=>{__g.setV(3,2.2,0,0);pas(3);__g.lib([3.0,1.6,2.6],[2.5,1,2.6]);});await p.screenshot({path:D+'n_5.png'});
+await p.evaluate(()=>{pas(1);__g.lib([3.0,1.6,2.4],[3.9,1.1,1])});await p.screenshot({path:D+'n_6.png'});
+await p.evaluate(()=>{__g.setV(-4.6,3.3,0,0);pas(3);__g.lib([-4.4,1.75,3.6],[-4.75,1.2,4.3])});await p.screenshot({path:D+'n_7.png'});
+process.exit()

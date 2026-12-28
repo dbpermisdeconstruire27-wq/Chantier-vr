@@ -1,0 +1,32 @@
+const{chromium}=require('playwright');const fs=require('fs');const D='/tmp/claude-0/s/647814667879/scratchpad/';
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:1000,height:620}});p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,600)));p.on('console',m=>m.type()=='error'&&!/ERR_FAILED/.test(m.text())&&console.log(m.text().slice(0,700)));
+await p.route('**/three.min.js',r=>r.fulfill({path:D+'lib/node_modules/three/build/three.min.js'}));await p.route('**/fonts.googleapis.com/**',r=>r.abort());await p.route('http://x.test/sky.jpg',r=>r.fulfill({path:'/home/claude/jeu/sky.jpg'}));await p.route('http://x.test/pack.bin',r=>r.fulfill({path:'/home/claude/jeu/pack.bin'}));
+await p.route('http://x.test/',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><meta charset=utf-8><style>[hidden]{display:none!important}</style>'+fs.readFileSync('/home/claude/jeu/chantier.html','utf8')}));await p.goto('http://x.test/');await p.waitForFunction(()=>window.__g,null,{timeout:120000});
+const shot=async(n,v)=>{await p.evaluate(v=>{const g=__g;if(v)g.setV(...v);for(let k=0;k<3;k++)g.step(.01);g.R.shadowMap.needsUpdate=true;g.R.render(g.scene,g.cam)},v);await p.waitForTimeout(150);await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>{__g.R.render(__g.scene,__g.cam);r()})));await p.screenshot({path:D+'n_'+n+'.png'})};
+
+
+
+await p.evaluate(()=>{const g=__g;g.begin(false);g.R.setAnimationLoop(null);for(const k of['#big','#tools','#hud','#dot'])document.querySelector(k).style.display='none';
+ g.go=t=>g.jump(g.ST.findIndex(q=>q.t==t));
+ g.va=(x,z,p)=>{g.cam.parent.position.set(x,g.WB.h&&Math.abs(x)<4&&Math.abs(z)<3?.15:0,z);g.cam.parent.updateMatrixWorld(true);g.scene.updateMatrixWorld(true);const E=g.eye();g.ray.origin.copy(E);g.ray.direction.copy(p).sub(E).normalize();g.ST[g.si].aim(g.ray)};
+ g.livre=()=>{const L=g.livraison;for(let k=0;k<30;k++)g.step(.05);if(L.et=='cmd')L.commande();for(let k=0;k<240&&L.et!='dech';k++)g.step(.05);return L.et};
+ // joue une étape de pose avec de vraies visées pour les fixations
+ g.pose1=(filtre)=>{const s=g.ST[g.si],L=g.livraison;const A=s.act();let t=A.find(t=>!t.ph[t.p][0]&&(!filtre||filtre(t)));const c=g.livraison.L.find(c=>c.t==t);L.pr=c;s.press(g.ray);s.cur=t;s.far=0;s.press(g.ray);return t};
+ g.regarde=(x,z,p)=>{const e=g.v(x,1.68+(Math.abs(x)<4&&Math.abs(z)<3?.15:0),z),d=p.clone().sub(e).normalize();g.setV(x,z,Math.atan2(-d.x,-d.z),Math.asin(d.y))}});
+const E=async(n,f)=>{try{console.log(n,await p.evaluate(f))}catch(e){console.log(n,'ERREUR',e.message.slice(0,500))}};
+
+
+const vue=async(n,a,c,fov=68)=>{await p.evaluate(([a,c,fov])=>{const g=__g,C=g.cam.clone();C.fov=fov;C.near=.03;C.updateProjectionMatrix();C.position.set(...a);C.lookAt(...c);C.updateMatrixWorld(true);window.C1=C;g.R.shadowMap.needsUpdate=true;for(let k=0;k<20;k++)g.step(.03);g.R.render(g.scene,C)},[a,c,fov]);await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>{__g.R.render(__g.scene,C1);r()})));await p.screenshot({path:D+'n_'+n+'.png'})};
+await E('sous-face',()=>{const g=__g,o=[];g.go('Sous-face et cache-moineaux');g.ech.haut=true;g.livre();const s=g.ST[g.si];for(let i=0;i<4;i++)s.rang();return s.prog().toFixed(2)});await vue('1',[-3.2,2.9,4.6],[-1,3.25,3.4],70);
+await E('palettes',()=>{const g=__g,o=[];g.ech.haut=false;g.go('Monter les tuiles');const s=g.ST[g.si],m=g.manitou,E=m.E;for(let k=0;k<5;k++)g.step(.03);g.regarde(-1.2,8.4,g.v(1.4,1.7,8.4));s.aim(g.ray);s.press(g.ray);o.push('dedans '+m.dedans);
+ window.viser=(x,z,y,cap)=>{let n=0;const cr=()=>m.bout();for(;n<9000;n++){const b=m.q,px=m.g.position.x,pz=m.g.position.z;const wa=Math.atan2(x-px,z-pz),ca=Math.atan2(b.x-px,b.z-pz);let da=wa-ca;da=Math.atan2(Math.sin(da),Math.cos(da));const dl=Math.hypot(x-px,z-pz)-Math.hypot(b.x-px,b.z-pz),dy=y-b.y;let dr=cap==null?0:cap-(E.th+E.rot);dr=Math.atan2(Math.sin(dr*2),Math.cos(dr*2))/2;const L=E.l,sa=Math.sin(E.a),caa=Math.cos(E.a);const tl=dl*caa+dy*sa,ta=(-dl*sa+dy*caa)/L;const k=(v,g)=>Math.max(-1,Math.min(1,v*g));m.conduit({tour:-k(da,4),tel:k(tl,1.6),lev:k(ta,8),rot:k(dr,4),av:0,tr:0},.03);if(Math.abs(da)<.01&&Math.abs(dl)<.08&&Math.abs(dy)<.08&&Math.abs(dr)<.05&&Math.hypot(m.q.x-x,m.q.z-z)<.12)break}return n};
+ let n=viser(3.6,9.2,3,Math.PI/2);n+=viser(3.6,9.2,2.1,Math.PI/2);o.push('au tas '+(n*.03|0)+' s');s.press(g.ray);o.push('accrochée '+!!m.charge);n=viser(1.9,7,6,0);n=viser(1.9,4.17,5.2,0);n+=viser(1.9,4.17,4.75,0);const p=m.place();o.push('à '+[p.dx,p.dz,p.dy,p.da].map(v=>v.toFixed(2)));return o.join(' | ')});
+await vue('2',[6.5,3.2,8.5],[1.6,3.2,4.6],75);
+await E('posée',()=>{const g=__g,s=g.ST[g.si],m=g.manitou,o=[];s.press(g.ray);o.push('p '+s.L.map(t=>t.p));let n=viser(5.1,9.2,4,Math.PI/2);n+=viser(5.1,9.2,2.1,Math.PI/2);s.press(g.ray);o.push('2e '+!!m.charge);viser(3,7,8.4,0);n=viser(2.2,0,8.2,0);n+=viser(2.2,0,7.95,0);const p=m.place();o.push('faîtage '+[p.dx,p.dz,p.dy,p.da].map(v=>v.toFixed(2))+' l '+m.E.l.toFixed(1));s.press(g.ray);o.push('p '+s.L.map(t=>t.p));while(s.prog()<1&&(g.k9=(g.k9||0)+1)<9)s.rang();return o.join(' | ')});
+await vue('3',[6,6.6,6],[.6,4.4,1.2],65);
+await E('tuiles',()=>{const g=__g,o=[];g.manitou.descend?.();g.go('Couvrir le toit');g.ech.haut=true;const s=g.ST[g.si];const A=(x,z,q)=>{g.setV(x,z,0,0);for(let k=0;k<25;k++)g.step(.03);const e=g.eye();g.setV(x,z,Math.atan2(-(q.x-e.x),-(q.z-e.z)),Math.asin((q.y-e.y)/e.distanceTo(q)));g.step(.01);g.step(.01)};
+ A(.6,4.2,g.v(1.9,3.4,4.17));o.push(s.z);g.act();g.rel();o.push('main '+s.vuT().n);g.p1=g.v(-.5,3.5,3.5);A(-.5,4.2,g.p1);o.push(s.z);g.act();for(let k=0;k<60;k++)g.step(.05);g.rel();o.push('posées '+s.vuT().nb+' main '+s.vuT().n);for(let i=0;i<9;i++)s.rang();A(.6,4.2,g.v(1.9,3.4,4.17));g.act();g.rel();const y=5;A(.4,2.4,g.v(-.1,5,1.3));o.push(s.z+' '+s.vuT().cel);g.act();for(let k=0;k<30;k++)g.step(.05);g.rel();return o.join(' | ')});
+await shot('4');await vue('5',[-1.6,5.4,4.6],[.4,4,2.6],55);await vue('6',[7,7.5,7],[0,4,0],60);
+await E('faîtage',()=>{const g=__g;g.go('Faîtage et rives');g.ech.haut=true;g.livre();const s=g.ST[g.si];for(let i=0;i<3;i++)s.rang();return s.prog().toFixed(2)});await vue('7',[5.6,6.4,2.8],[1,5.4,0],60);
+await p.evaluate(()=>{const g=__g;g.go('Tableaux et appuis')});await vue('8',[8,4.5,9],[0,3,0],60);await vue('9',[1.9,2.1,5.3],[3.6,3.5,3.3],70);
+await b.close()})().catch(e=>console.log(e.message.slice(0,900)))
