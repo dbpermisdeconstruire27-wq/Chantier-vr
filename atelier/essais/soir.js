@@ -1,2 +1,0 @@
-const V9=[[27,[6,1.68,9],[0,0.6,0],'pluie']];let i=1;for(let k=1;k<10;k++)try{fs.unlinkSync(D+'n_'+k+'.png')}catch{}
-for(const[st,e,t,m]of V9){await p.evaluate(([st,e,t,m])=>{const g=__g;if(g.si<st)g.jump(st);g.jour.force(m=='pluie');g.setV(e[0],e[2],0,0);if(m=='soir'||m=='jour')g.eve();const c=g.cam.clone(false);c.position.set(...e);c.lookAt(...t);c.updateMatrixWorld(true);for(let k=0;k<(m=='pluie'?200:30);k++)g.step(.2);g.brins.tout();g.R.shadowMap.needsUpdate=true;g.R.render(g.scene,c)},[st,e,t,m]);await p.screenshot({path:D+'n_'+i+++'.png'})}process.exit()

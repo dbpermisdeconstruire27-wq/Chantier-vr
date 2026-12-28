@@ -1,6 +1,5 @@
 await p.evaluate(()=>{const g=__g;const D=g.cs[1],G=g.cs[0];window.D=D;window.G=G;g.xrOn=()=>{g.R.xr.isPresenting=true;for(const[c,h]of[[G,'left'],[D,'right']])c.src={handedness:h,gamepad:{axes:[0,0,0,0],buttons:[...Array(6)].map(()=>({pressed:false})),hapticActuators:[]}};g.setHand(D)};
 window.met=(c,q)=>{c.bon=null;c.position.copy(g.rig.worldToLocal(q.clone()));c.updateMatrix();c.updateMatrixWorld(true)};window.pas=(n,d=.02)=>{for(let i=0;i<n;i++)g.step(d)}});
-console.log('SOMMEIL',await p.evaluate(()=>{const g=__g,o=[];g.go('Débuller la dalle');g.complete();for(let i=0;i<400;i++){g.step(.02);if(i==110)o.push('noir '+!!g.jour.nuit+' '+g.ST[g.si].t)}o.push(g.ST[g.si].t,'jour '+g.jour.n+' '+g.jour.h.toFixed(2),'nuit '+!!g.jour.nuit);return o.join(' | ')}));
 console.log('VR EAU',await p.evaluate(()=>{const g=__g,o=[];g.go('Eau chaude et froide');g.xrOn();g.cam.position.set(0,1.6,0);const s=g.ST[g.si];while(!s.fg)s.tronc();
  for(let k=0;k<8&&s.fg;k++){const x=s.fg.x,pt=x.p.clone();const a=k<4?.6:0;g.setV(pt.x+(k<5?.6:0),pt.z-(k<5?0:.6),0,0);pas(60);
   if(x.o){pas(1);const m0=g.manque;if(m0||g.outils.main!=x.o){o.push('demande '+m0);g.outils.prend(x.o,D);g.setHand(D)}}
