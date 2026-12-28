@@ -1,0 +1,1 @@
+console.log(await p.evaluate(()=>{const g=__g,o=[];for(const k of[0,30,76,126,167]){if(g.si<k)g.jump(k);for(let i=0;i<20;i++)g.step(.02);const t=performance.now();for(let i=0;i<300;i++)g.step(.014);o.push(k+' '+((performance.now()-t)/300).toFixed(2)+' ms')}return o.join(' | ')}));process.exit()

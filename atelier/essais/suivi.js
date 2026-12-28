@@ -1,0 +1,11 @@
+await p.evaluate(()=>{const g=__g,f=g.step;let n=0;g.step=d=>{f(d);if(++n%4==0)g.scene.updateMatrixWorld()};g.jump(0)});
+console.log(await p.evaluate(()=>{const g=__g,T=THREE,o=[];g.R.xr.isPresenting=true;const D=g.cs[1],G=g.cs[0];for(const[c,h]of[[G,'left'],[D,'right']]){c.src={handedness:h,gamepad:{axes:[0,0,0,0],buttons:[...Array(6)].map(()=>({pressed:false})),hapticActuators:[]}};c.glove??=(()=>{const k=new T.Group();c.add(k);return k})()}g.setHand(D);
+ g.jump(g.ST.findIndex(s=>s.t=='Plinthes'));for(let i=0;i<10;i++)g.step(.03);const C=g.livraison;if(C.et=='cmd')C.commande();for(let i=0;i<200&&C.et!='dech';i++)g.step(.05);
+ const best=C.L.slice().sort((a,b)=>b.hz-a.hz)[0];C.L.splice(C.L.indexOf(best),1);best.cg.remove(best.w);C.main.push(best.t);const l=best.hz;
+ const W=[['WC gauche','x',1.16],['WC droite','x',2.16]],R=new T.Raycaster();
+ // parcours : marche continue, pièce devant soi
+ const P={couloir:[[.2,2],[.2,.05],[5.9,.05],[5.9,-.25],[5.9,.3],[1,.05]],wc:[[.2,2],[.2,.05],[1.66,.05],[1.66,1.6],[1.66,.05]],chambre:[[.2,2],[.2,.05],[2.8,.05],[2.8,-3],[2.8,.05],[5,.05],[5,1.6]],sejour:[[.2,2],[-3,1],[-5.5,0],[-6.2,-3],[-3,-3]]};
+ for(const n in P){g.garde7.oublie();let[x,z]=P[n][0],ya=0;g.setV(x,z,0,0);let nb=0,tr=0,ec=0,saut=0,av=null;for(const[X,Z]of P[n]){for(let i=0;i<260;i++){const d=Math.hypot(X-x,Z-z);if(d<.02)break;const pa=Math.min(.03,d);const y1=Math.atan2(-(X-x),-(Z-z));let da=((y1-ya+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;ya+=Math.max(-.06,Math.min(.06,da));if(Math.abs(da)<.4){x+=(X-x)/d*pa;z+=(Z-z)/d*pa}
+  g.setV(x,z,ya,0);g.cam.position.set(0,1.65,0);G.position.set(-.3,.9,0);G.updateMatrix();g.rig.position.y=g.solY;g.rig.updateMatrixWorld(true);D.position.set(.2,1.1,-.35);D.quaternion.identity();D.updateMatrix();D.bon=null;C.porte();g.step(.03);if(!g.held)continue;g.hold.updateWorldMatrix(true,true);
+  const a=g.held.localToWorld(g.v(0,-.05,-.1-l+.04)),b=g.held.localToWorld(g.v(0,-.05,-.1+l-.04)),c=a.clone().lerp(b,.5);nb++;R.layers.enableAll?.();const M=[];g.scene.traverse(q=>{});if(g.solide7?.ok&&g.solide7.rayon(a,b)){tr++}const e=g.eye();ec=Math.max(ec,Math.hypot(c.x-e.x,c.z-e.z));if(av&&av.distanceTo(c)>.4)saut++;av=c}}o.push(n+' images '+nb+' traverse '+(100*tr/nb).toFixed(1)+'% écart centre '+ec.toFixed(2)+' sauts '+saut)}
+ return o.join('\n')}));process.exit()

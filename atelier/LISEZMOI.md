@@ -78,5 +78,10 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 - Godet : étroit pour les tranchées, large pour décaper (`taille7`), creuse une bande de sa largeur (`JA.bande`, `bandePF`), la terre remplit le fond (`terreG`) et coule quand on penche (`vide`).
 - Une pièce posée tourne depuis la main (`q0`, `q1` dans `fly`). Descentes de gouttière raccordées à la naissance.
 - Essais : `controle.js` (objets dans les yeux, gestes trop hauts), `engins.js`, `mursv.js`, `meub.js`, `yeux.js`, `balade.js`, `godet.js`, `pig.js`, `pr.js`, `vues.js` (vue du dessus).
-- Pièces longues portées : `longue()` dans `bute` les fait coulisser, tourner ou relever pour tenir entre murs, sol et plafond (4,4 m au plus à l'affichage). `BA7` (`ech.barres()`) : poteaux et traverses montés, pour outils et mains ; les diagonales et les poteaux contre les longues pièces ne sont pas pris en compte.
+- Pièces longues portées : `longue()` dans `bute` les fait coulisser, tourner ou relever pour tenir entre murs, sol et plafond (4,4 m au plus à l'affichage).
+- **Physique des choses dures** (`solide7`) : les triangles de tous les objets opaques proches du joueur sont ramassés par petites tranches, dans deux tampons. `suit` fait avancer l'outil, la main ou la pièce vers la vraie main par petits pas et l'arrête au premier contact ; `degage` cherche une place libre (tournée, levée ou redressée) pour une longue pièce. Un outil ne se recale que s'il est à plus de 0,75 m de la main (1,3 m pour une longue pièce) ou après 2,5 s de séparation. Quand un ouvrant bouge, appeler `solide7.vieux()`.
+- **Corps du joueur** (`corps7`) : rayons à trois hauteurs, dans `marche`. Les portes fermées se poussent. Pas actif dans les combles, sur l'escalier, les échelles et dans les engins.
+- `combles8` sert aussi à l'étape 'Contreventer la charpente' (`enl()`) : on se glisse entre les fermettes.
+- Nouvel objet : s'il ne doit pas bloquer (repère, fantôme, herbe), l'exclure dans `exclus()`.
+- Essais : `fuzz.js` (outils au hasard), `corps.js` (le corps bute), `tour.js` (toutes les zones restent accessibles à pied), `suivi.js` (marcher avec une longue pièce), `fzp.js` (photo marteau contre poteau).
 - `combles8` : on passe les fermettes par le vide vers z = ±1,14, vue baissée ; la tête ne traverse plus le toit. Fermes coupées ignorées. Essai : `long.js`.

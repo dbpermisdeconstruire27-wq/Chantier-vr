@@ -1,3 +1,4 @@
+await p.evaluate(()=>{const g=__g,f=g.step;let n=0;g.step=d=>{f(d);if(++n%4==0)g.scene.updateMatrixWorld()};window.pasM=1});
 await p.evaluate(()=>{__g.jump(0)});
 console.log(await p.evaluate(()=>{const g=__g,T=THREE,o=[],f2=a=>a.map(v=>v.toFixed(2)).join('/');g.R.xr.isPresenting=true;const D=g.cs[1],G=g.cs[0];for(const[c,h]of[[G,'left'],[D,'right']]){c.src={handedness:h,gamepad:{axes:[0,0,0,0],buttons:[...Array(6)].map(()=>({pressed:false})),hapticActuators:[]}};c.glove??=(()=>{const k=new T.Group();c.add(k);return k})()}g.setHand(D);
  const pose=(x,z,h,m,d)=>{g.garde7.oublie();g.setV(x,z,0,0);g.cam.position.set(0,h,0);G.position.set(-.3,.9,0);G.updateMatrix();g.rig.position.y=g.solY;g.rig.updateMatrixWorld(true);D.position.copy(g.rig.worldToLocal(m.clone()));D.quaternion.setFromUnitVectors(g.v(0,0,-1),d.clone().normalize());for(let i=0;i<30;i++){D.bon=null;D.updateMatrix();g.step(.03)}};
