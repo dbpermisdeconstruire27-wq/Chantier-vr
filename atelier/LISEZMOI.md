@@ -10,7 +10,7 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 
 ## Repères du code
 - Maison centrée en 0. W=7.25, D=4.75 (axes des murs), F=.22 (dalle), garage `GA`, faîtage du garage `GM`.
-- `PIECES`, `CL` (cloisons), `OP` (ouvertures), `PASS` (passages), `PIN` (portes intérieures), `PANS` (toit), `ST` (143 étapes), `place()` (étapes à pièces), `ech` (échafaudages intérieur et extérieur, échelles), `vie` (interrupteurs, robinets), `epreuve`, `tension`, `visite`, `homme()` (personnage), `fonte` (regroupe ce qui est fini pour alléger l'affichage), `plan` (table à plans).
+- `PIECES`, `CL` (cloisons), `OP` (ouvertures), `PASS` (passages), `PIN` (portes intérieures), `PANS` (toit), `ST` (168 étapes), `place()` (étapes à pièces), `ech` (échafaudages intérieur et extérieur, échelles), `vie` (interrupteurs, robinets), `epreuve`, `tension`, `visite`, `homme()` (personnage), `fonte` (regroupe ce qui est fini pour alléger l'affichage), `plan` (table à plans).
 
 - Bloc « vrais gestes » juste avant `ST` : `gestes` (suite de petits gestes), `avance` (en casque, le mouvement de la main fait avancer), `defauts` (ce que le joueur a mal fait, gardé en mémoire), `pvc` (tube : à blanc, trait, coupe, bavures, colle, emboîter, pente), `essaiEvac`, `apresEau`, `apresElec`, `prisesE`/`brancher`, `poids`, `propre` (chutes, poussière, balai), `aspire`/`cuveA` (aspirateur : avant le TMS, avant le carrelage, avant le parquet ; essai `aspirateur.js`), `jour` (heure, pluie, séchage, panneau), `brume`.
 - Bloc suivant : `metre` (graduation à lire, sans chiffre donné), `poste` (tréteaux de coupe), `surMesure` (pièce à mesurer et couper), `batt` (visseuse et perceuse, chargeur), `rallonge` (aspirateur, scie radiale), `gachee` (colle, joint : durcit avec le temps), `joints`, `proteger`/`deproteger`, `choix` (panneau de matériaux, gardé en mémoire), `affleure` (carreau ou dalle qui dépasse), `terrasse`, `allee`, `cloture`, `planter`, `semer`, `herbeU` (herbe qui pousse).
@@ -28,7 +28,7 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 - Maçonnerie : échafaudage à l'intérieur. Extérieur : couverture seulement.
 
 ## À faire
-1. Carnet de photos par étape. 2. Charpente taillée par le joueur. 3. Enlever les tas de sable et de gravier à la fin. 4. Essai dans un vrai casque : fluidité dehors, à la fin.
+1. Essai dans un vrai casque : fluidité dehors, à la fin. 2. Refusé pour l'instant par le joueur (28 décembre 2026) : carnet de photos, vraie nuit et saisons, mode libre.
 
 ## Isolation, salle de bain, finitions, façade, chauffage (28 décembre 2026)
 - Quinze étapes : `tracer`, `rubanKraft`, `membraneP`, `laineC`, `baguettes`, `treillisF`, `volets`, `ballon`, `etanche`, `faience`, `douche`, `barres`, `plinthes`, `trappe`, `chauffe`.
@@ -54,3 +54,16 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 - Sol : flaques (`flq`), plus grandes quand `mouU` monte (pluie). `sonde.sh.coefficients[1].x` = pluie, rend les reflets gris.
 - `brins` : herbe en relief autour du joueur, carte `ici(x,z)` = où elle pousse ; au casque 5600 brins, baisse seule si l'image ralentit (`chantier-brins`). `oiseaux`.
 - Coût mesuré par `perf.js` (sans carte graphique) : environ 10 % de plus par image qu'avant. `soir.js` : photo de la pluie. Jamais mesuré dans un vrai casque.
+
+## Grande allée, charpente taillée, étage, piscine, jardin, fin du chantier (28 décembre 2026)
+- 25 étapes. Code : bloc « grande allée, charpente taillée, étage… » juste avant `ST`.
+- `AL`, `BAL` (bandes), `M.allee` (une matière, image selon le choix « Allée » du panneau), `revet()` change les gestes selon le revêtement.
+- `fouille(phase)` : creuser une zone de `JA.Z` (phase 5 = allée, 6 = piscine). `JA.efface(f)` remet la terre. `solPlus(x,z)` : hauteur de l'allée et de la piscine.
+- `FT`, `FERM7`, `TG` : ferme du garage taillée sur tréteaux, levée au Manitou, puis `pannes()` (pannes et chevrons).
+- `ET` et `etage` : pièce au-dessus du séjour. `etage.st` = 0 en bas, 1 dans l'escalier, 2 en haut. `combles7` = étape avant l'escalier (le joueur est monté d'office), `enHaut` = étape où il faut monter. `etage.mal` bloque les gestes à travers le plancher.
+- Trous dans le toit et le plafond : `FX_TROU` (et `FX_BOIS` pour les bois des fermettes) efface la matière dans le shader ; réglé par `sonde.sh.coefficients[1].z` (trémie), `[2].x` (fenêtres de toit), `[2].y` (fermes coupées), `[1].y` (lumière de l'étage). Si une fenêtre de toit bouge dans `ET.V`, changer aussi le shader.
+- `PI`, `M.pisc`, `eauPI` : piscine, eau et reflets au fond. `BQ` barbecue, `AR` arrosage, `POT7` potager.
+- `cache7` : tout ce qui disparaît au rangement. `VT`, `rentrer` : la voiture. Après `cache7`, les outils sont cachés : rien de neuf à construire après « Ranger le chantier ».
+- Nouveaux outils au râtelier : `ciseau`, `plaqueV`, `lanceJ`. Tout `k:` d'une étape `place` doit exister dans `GESTE`.
+- La bibliothèque du séjour est passée à droite de l'entrée du couloir, l'escalier est à sa place.
+- Essais : `joueur-lot7.js`, `casque-lot7.js`, `marche7.js` (monter et descendre l'escalier), `fin7.js` (photos). Les « COINCE » vis 0.92, marteau 0.50 et scie 0.00 viennent de la main immobile de l'essai.
