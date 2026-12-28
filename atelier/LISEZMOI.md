@@ -10,7 +10,7 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 
 ## Repères du code
 - Maison centrée en 0. W=7.25, D=4.75 (axes des murs), F=.22 (dalle), garage `GA`, faîtage du garage `GM`.
-- `PIECES`, `CL` (cloisons), `OP` (ouvertures), `PASS` (passages), `PIN` (portes intérieures), `PANS` (toit), `ST` (122 étapes), `place()` (étapes à pièces), `ech` (échafaudages intérieur et extérieur, échelles), `vie` (interrupteurs, robinets), `epreuve`, `tension`, `visite`, `homme()` (personnage), `fonte` (regroupe ce qui est fini pour alléger l'affichage), `plan` (table à plans).
+- `PIECES`, `CL` (cloisons), `OP` (ouvertures), `PASS` (passages), `PIN` (portes intérieures), `PANS` (toit), `ST` (143 étapes), `place()` (étapes à pièces), `ech` (échafaudages intérieur et extérieur, échelles), `vie` (interrupteurs, robinets), `epreuve`, `tension`, `visite`, `homme()` (personnage), `fonte` (regroupe ce qui est fini pour alléger l'affichage), `plan` (table à plans).
 
 - Bloc « vrais gestes » juste avant `ST` : `gestes` (suite de petits gestes), `avance` (en casque, le mouvement de la main fait avancer), `defauts` (ce que le joueur a mal fait, gardé en mémoire), `pvc` (tube : à blanc, trait, coupe, bavures, colle, emboîter, pente), `essaiEvac`, `apresEau`, `apresElec`, `prisesE`/`brancher`, `poids`, `propre` (chutes, poussière, balai), `aspire`/`cuveA` (aspirateur : avant le TMS, avant le carrelage, avant le parquet ; essai `aspirateur.js`), `jour` (heure, pluie, séchage, panneau), `brume`.
 - Bloc suivant : `metre` (graduation à lire, sans chiffre donné), `poste` (tréteaux de coupe), `surMesure` (pièce à mesurer et couper), `batt` (visseuse et perceuse, chargeur), `rallonge` (aspirateur, scie radiale), `gachee` (colle, joint : durcit avec le temps), `joints`, `proteger`/`deproteger`, `choix` (panneau de matériaux, gardé en mémoire), `affleure` (carreau ou dalle qui dépasse), `terrasse`, `allee`, `cloture`, `planter`, `semer`, `herbeU` (herbe qui pousse).
@@ -36,3 +36,12 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 - Ballon : raccords mal serrés gardés en catégorie `ballon`, ils gouttent à l'étape du chauffage. Douche : joints ratés = `visite` / `humide`, vus par le client.
 - `ouvrants` : volets et trappe à ouvrir et fermer ; leurs objets sont exclus de `fonte` (sinon l'image reste figée).
 - `jump` ne va que vers l'avant : dans un essai, prendre les étapes dans l'ordre. Essais : `joueur-lot5.js`, `casque-lot5.js` (vis à 0.92 : main immobile de l'essai, pas un défaut).
+
+## Extérieur, garage, poêle et équipements (28 décembre 2026)
+- 21 étapes : terre de la maison, ragréage, poêle à bois, placard de l'entrée, sèche-serviettes, crédence, hotte, dégraisser puis peindre le garage, moteur de la porte de garage, prise pour la voiture, pergola, muret et boîte aux lettres, portillon, portail électrique, interphone, lampes dehors, robinet de jardin, eau de pluie, caniveau, abri de jardin. Panneaux solaires refusés par le joueur.
+- `bandeP` : creuser, couler ou reboucher par bandes ; `TRANCH` : ce qui disparaît quand le gazon est semé.
+- `bouton(nom, point, pret, f)` : chose à actionner (sonnette, portail, garage, robinets, poêle). `ouvrants` accepte `vit` (vitesse), `garde` (arrêt), `os` (objets liés).
+- `portE` : vantaux, vérins, feu, cellules (le portail se rouvre si on est dans le passage). `garage6` : moteur du garage. `LEX` : lampes à détecteur, sans vraie lumière ajoutée (halo peint).
+- `ZON` : zones de sol hors `PIECES` (garage), pour `aspire`. `colleK` : seau de colle de la cuisine.
+- Pendant la crédence, le robinet de l'évier ne répond pas, sinon il prend le clic à la place du carreau.
+- Essais : `joueur-lot6.js`, `casque-lot6.js`.
