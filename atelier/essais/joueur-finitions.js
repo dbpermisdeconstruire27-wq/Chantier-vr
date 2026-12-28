@@ -4,9 +4,9 @@ await p.evaluate(()=>{const g=__g;
  window.joue=(max,f=()=>1,choisit)=>{const s=g.ST[g.si],o=[];let n=0;for(let k=0;k<max&&g.ST[g.si]==s&&s.prog()<.9995;k++){g.batt.b=1;const A=s.act();let t=choisit?.(A,s)||A.find(t=>t.p>0&&t.ph[t.p][0]&&!t.ok1?.())||A.find(t=>t.ph[t.p][0]&&!t.ok1?.())||A.find(t=>!t.ph[t.p][0])||A[0];if(!t)break;
   if(!t.ph[t.p][0]){const c=g.livraison.L.find(c=>c.t==t);if(c){g.livraison.pr=c;g.livraison.prend()}s.cur=t;s.far=0;s.sol=null;s.press(g.ray);for(let i=0;i<22;i++)g.step(.02);continue}
   if(g.livraison.main.length)while(g.livraison.main.length)g.livraison.lache();
-  const x=s.pts(t).find(x=>x.q<1);if(!x){s.fini(s.pts(t)[0],t);continue}let ok=0;for(const[a,b]of OFF){const w=x.p.clone();if(x.k=='tron')w.copy(g.poste.g.localToWorld(g.v((t.vraiCx??t.Lm)-1.5,.87,0)));vise(x.p.x+a,x.p.z+b,w);if(s.pt===x&&!s.far){ok=1;break}}
+  const x=s.pts(t).find(x=>x.q<1);if(!x){s.fini(s.pts(t)[0],t);continue}let ok=0;for(const[a,b]of OFF){const w=x.p.clone();if(x.k=='tron'||x.k=='incise')w.copy(g.poste.g.localToWorld(g.v((t.vraiCx??t.Lm)-1.5,.87,0)));vise(x.p.x+a,x.p.z+b,w);if(s.pt===x&&!s.far){ok=1;break}}
   if(g.ST[g.si]!=s||t.p>=t.ph.length)break;if(!ok){if(o.length<6)o.push('BLOQUE '+t.name+' '+x.k+' far '+s.far+' '+(s.pt?.k)+' '+g.cote.q);s.fini(x,t);continue}n++;const q=f(x,t);
-  if(x.k=='tape'){for(let i=0;i<4&&x.q<1&&x.q<q;i++){g.act();g.rel();for(let j=0;j<5;j++)g.step(.02)}}else{if(!x.mis&&(x.k=='vis'||x.k=='clou')){g.act();g.rel();g.step(.02)}g.act();for(let i=0;i<260&&x.q<q&&x.q<1;i++)g.step(.02);g.rel();g.step(.01)}}
+  if(x.k=='tape'){for(let i=0;i<4&&x.q<1&&x.q<q;i++){g.act();g.rel();for(let j=0;j<5;j++)g.step(.02)}}else{if(!x.mis&&(x.k=='vis'||x.k=='clou')){g.act();g.rel();g.step(.02)}const qf=x.force?.62:q;g.act();for(let i=0;i<260&&x.q<qf&&x.q<1;i++)g.step(.02);g.rel();g.step(.01)}}
  return o.concat('gestes '+n+' prog '+s.prog().toFixed(3)).join('\n  ')};
 });
 const E2=async(n,f)=>{try{console.log(n,await p.evaluate(f))}catch(e){console.log(n,'ERREUR',e.message.slice(0,500))}};

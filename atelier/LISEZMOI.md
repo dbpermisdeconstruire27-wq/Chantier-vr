@@ -10,15 +10,17 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 
 ## Repères du code
 - Maison centrée en 0. W=7.25, D=4.75 (axes des murs), F=.22 (dalle), garage `GA`, faîtage du garage `GM`.
-- `PIECES`, `CL` (cloisons), `OP` (ouvertures), `PASS` (passages), `PIN` (portes intérieures), `PANS` (toit), `ST` (102 étapes), `place()` (étapes à pièces), `ech` (échafaudages intérieur et extérieur, échelles), `vie` (interrupteurs, robinets), `epreuve`, `tension`, `visite`, `homme()` (personnage), `fonte` (regroupe ce qui est fini pour alléger l'affichage), `plan` (table à plans).
+- `PIECES`, `CL` (cloisons), `OP` (ouvertures), `PASS` (passages), `PIN` (portes intérieures), `PANS` (toit), `ST` (107 étapes), `place()` (étapes à pièces), `ech` (échafaudages intérieur et extérieur, échelles), `vie` (interrupteurs, robinets), `epreuve`, `tension`, `visite`, `homme()` (personnage), `fonte` (regroupe ce qui est fini pour alléger l'affichage), `plan` (table à plans).
 
 - Bloc « vrais gestes » juste avant `ST` : `gestes` (suite de petits gestes), `avance` (en casque, le mouvement de la main fait avancer), `defauts` (ce que le joueur a mal fait, gardé en mémoire), `pvc` (tube : à blanc, trait, coupe, bavures, colle, emboîter, pente), `essaiEvac`, `apresEau`, `apresElec`, `prisesE`/`brancher`, `poids`, `propre` (chutes, poussière, balai), `aspire`/`cuveA` (aspirateur : avant le TMS, avant le carrelage, avant le parquet ; essai `aspirateur.js`), `jour` (heure, pluie, séchage, panneau), `brume`.
 - Bloc suivant : `metre` (graduation à lire, sans chiffre donné), `poste` (tréteaux de coupe), `surMesure` (pièce à mesurer et couper), `batt` (visseuse et perceuse, chargeur), `rallonge` (aspirateur, scie radiale), `gachee` (colle, joint : durcit avec le temps), `joints`, `proteger`/`deproteger`, `choix` (panneau de matériaux, gardé en mémoire), `affleure` (carreau ou dalle qui dépasse), `terrasse`, `allee`, `cloture`, `planter`, `semer`, `herbeU` (herbe qui pousse).
+- Bloc « pose des matériaux » : `tournee` (suite d'endroits, le plus proche d'abord), `coupeNet` (plaque ou carreau : mesurer, tracer, casser ; `force` = à doser), `trousP`, `vibrer`/`nids`, `controleToit` (`MALT` = tuiles mal accrochées), `thermo`/`thermique`, `mouiller`/`fissures`, `usure` (lame, disque, molette, rouleau et bac), `mainArt` (doigts), `sonMat`/`sonPas`/`salle` (sons et écho), `meteo` (vent, froid), `reagit` (seau renversé), `souple` (plaque qui plie), `mortN` (eau du mortier). Dans `murs` : angles d'abord, cordeau, joints à racler. Essais : `joueur-pose1/2/3.js`, `casque-pose.js`.
 - La visite du client ne relève que les défauts du joueur (`defauts.cat('visite')`) et les manques de peinture. Essais : `joueur-finitions.js`, `joueur-dehors.js`, `casque-metre.js`.
 - Plus aucun défaut au hasard : fuites et pannes viennent seulement de `defauts`.
 
 ## Demandes permanentes
 - Pas d'équipements de sécurité à mettre (casque, lunettes, masque) : refusé le 28 décembre 2026.
+- Pas de budget ni de commandes payantes, pas de contrôles officiels (étanchéité, Consuel), pas de retour un an après : refusé le 28 décembre 2026.
 - Pas de collègue de chantier : le joueur n'en veut pas (28 décembre 2026).
 - Réponses en français, courtes, mots simples, sans jargon. Prévenir à chaque mise en ligne. Dire que rien n'est essayé dans un vrai casque.
 - Vrais gestes pour chaque tâche, rien à distance ni à travers les murs, pièces une par une, vrais bruits, plan sur la table, méthode et normes françaises, jeu qui prend son temps, ni score ni chronomètre. Aucune vraie marque.
@@ -26,4 +28,4 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 - Maçonnerie : échafaudage à l'intérieur. Extérieur : couverture seulement.
 
 ## À faire
-1. Volets battants. 2. Carnet de photos par étape. 3. Charpente taillée par le joueur. 4. Mains plus réalistes. 5. Enlever les tas de sable et de gravier à la fin. 6. Essai dans un vrai casque : fluidité dehors, à la fin.
+1. Volets battants. 2. Carnet de photos par étape. 3. Charpente taillée par le joueur. 4. Enlever les tas de sable et de gravier à la fin. 5. Essai dans un vrai casque : fluidité dehors, à la fin.
