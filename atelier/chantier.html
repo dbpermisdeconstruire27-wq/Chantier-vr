@@ -1952,7 +1952,7 @@ const portE={q:null,L:[],feu:null,t:0,maj(k){for(const p of PORT)p.q.rotation.y=
  va(){const q=portE.q;if(!q)return;q.but=q.but?0:1;son('bip',.5,1.1);son('ridelle',.4,.7)}};
 const portailE=()=>{const L=[],gx=P(0xd8dbdc,.4,.2),no=P(0x23272b,.5),n=V(0,0,1),nn=V(0,0,-1),Z=26.12,rg=P(0xc62f25,.5),A=-3.7,B=1.7;for(const p of PORT)p.q.parent.updateMatrixWorld(true);
  bandeP(L,0,'Creuser la saignée sous l\'allée','beche','creuse',bandeS(M.dirt,A,B,Z-.11,Z+.11,.05,6,'x',.012));
- pce(L,G(tuy([[A-.05,.5,Z+.12],[A-.03,.12,Z+.04],[A+.15,.062,Z],[B-.15,.062,Z],[B+.03,.12,Z+.04],[B+.05,.5,Z+.12]],.02,rg)),1,'Gaine rouge sous l\'allée');
+ pce(L,G(tuy([[A-.05,.5,Z+.12],[A-.03,.12,Z+.04],[A+.15,.03,Z],[B-.15,.03,Z],[B+.03,.12,Z+.04],[B+.05,.5,Z+.12]],.02,rg)),1,'Gaine rouge sous l\'allée');
  bandeP(L,2,'Reboucher la saignée','ratisse','tasse',bandeS(ACC.o?.material||M.gravel,A+.02,B-.02,Z-.12,Z+.12,.052,6,'x',.012));
  PORT.forEach((p,i)=>{const s=i?1:-1,x=s<0?A-.19:B+.19,g=G();rb(.16,.26,.14,.02,no,x,.62,Z+.17,g);rb(.12,.02,.1,.006,gx,x,.755,Z+.17,g);pce(L,g,3,'Moteur du vantail',[['perceuse',2],['cle',2]],(t,k)=>[-.08,.08].map(e=>({p:V(x,.62+e,Z+.09),n:nn.clone(),k:k=='perceuse'?'perce':'serre'})));
   const v=mk(new T.CylinderGeometry(.018,.018,1,14),M.steel),ve={p,a:V(x-s*.06,.62,Z+.12),o:v};portE.L.push(ve);const o=G(v);portE.maj(1);const q=()=>p.q.localToWorld(V(.95,.62,-.05));L.push({o,g:ghost(o),lv:4,on(){},name:'Vérin du vantail',ph:[[null,1],['cle',2]],fx:()=>[ve.a.clone(),q()].map(p=>({p,n:UP(),k:'serre'}))})});
