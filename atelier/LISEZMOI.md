@@ -1,5 +1,5 @@
 # Reprendre le jeu dans une nouvelle conversation
-Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chantier.html` (source de travail) ; `index.html` à la racine en est la version publiée, avec `pack.bin` (modèles, textures, sons), `sky.jpg` et `three.min.js`.
+Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chantier.html` (source de travail) ; `index.html` à la racine en est la version publiée, avec `pack.bin` (modèles, textures, sons), `pack2.bin` (matières et arbres du 28 décembre), `sky.jpg` et `three.min.js`.
 
 ## Travailler
 1. Cloner le dépôt. Modifier `atelier/chantier.html` directement (les anciens scripts de construction ne servent plus).
@@ -45,3 +45,12 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 - `ZON` : zones de sol hors `PIECES` (garage), pour `aspire`. `colleK` : seau de colle de la cuisine.
 - Pendant la crédence, le robinet de l'évier ne répond pas, sinon il prend le clic à la place du carreau.
 - Essais : `joueur-lot6.js`, `casque-lot6.js`.
+
+## Images plus réalistes (28 décembre 2026)
+- `pack2.bin` : crépi, bitume, gravier, ardoise, haie, feuilles, écorce, deux arbres (Poly Haven, CC0). Refait par `matieres/` : `get.py` (téléchargement), `tree.py` puis `tree2.py` (feuillage peint à partir d'un arbre scanné), `simp.mjs` (troncs allégés), `pack2.py` (assemblage). `raw()` cherche d'abord dans `pack2.bin`.
+- Couleurs : `CustomToneMapping` (type appareil photo), `EXP` = exposition. Reflets : le ciel mesuré est affiné avec la photo (1024 px).
+- Intérieur : `piece()` dans le shader calcule ce qu'un objet lisse reflète (murs, plafond, fenêtres). Si une fenêtre change dans `OP`, changer aussi `piece()` et `jour()`.
+- `fx(matière,'FAC'|'MAC'|'TUI'|'BIT'|'VITRE')` : salissures de façade, nuances, tuiles, bitume, vitres. `clone()` garde ces effets.
+- Sol : flaques (`flq`), plus grandes quand `mouU` monte (pluie). `sonde.sh.coefficients[1].x` = pluie, rend les reflets gris.
+- `brins` : herbe en relief autour du joueur, carte `ici(x,z)` = où elle pousse ; au casque 5600 brins, baisse seule si l'image ralentit (`chantier-brins`). `oiseaux`.
+- Coût mesuré par `perf.js` (sans carte graphique) : environ 10 % de plus par image qu'avant. `soir.js` : photo de la pluie. Jamais mesuré dans un vrai casque.
