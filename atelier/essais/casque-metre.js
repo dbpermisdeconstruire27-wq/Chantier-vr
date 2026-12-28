@@ -1,0 +1,21 @@
+await p.evaluate(()=>{const g=__g;
+ window.vise=(x,z,pt)=>{g.setV(x,z,0,0);for(let i=0;i<3;i++)g.step(.02);const go=()=>{const e=g.eye(),d=pt.clone().sub(e).normalize();g.setV(x,z,Math.atan2(-d.x,-d.z),Math.asin(d.y))};for(let i=0;i<14;i++)g.step(.02);go();g.step(.02)};
+ window.OFF=[[.8,.3],[-.8,.3],[.3,.9],[-.3,-.9],[.5,-.7],[0,1.1],[0,-1.1],[1.2,0],[-1.2,0],[.4,.4],[-.4,-.4]];
+ window.joue=(max,f=()=>1,choisit)=>{const s=g.ST[g.si],o=[];let n=0;for(let k=0;k<max&&g.ST[g.si]==s&&s.prog()<.9995;k++){g.batt.b=1;const A=s.act();let t=choisit?.(A,s)||A.find(t=>t.p>0&&t.ph[t.p][0]&&!t.ok1?.())||A.find(t=>t.ph[t.p][0]&&!t.ok1?.())||A.find(t=>!t.ph[t.p][0])||A[0];if(!t)break;
+  if(!t.ph[t.p][0]){const c=g.livraison.L.find(c=>c.t==t);if(c){g.livraison.pr=c;g.livraison.prend()}s.cur=t;s.far=0;s.sol=null;s.press(g.ray);for(let i=0;i<22;i++)g.step(.02);continue}
+  if(g.livraison.main.length)while(g.livraison.main.length)g.livraison.lache();
+  const x=s.pts(t).find(x=>x.q<1);if(!x){s.fini(s.pts(t)[0],t);continue}let ok=0;for(const[a,b]of OFF){const w=x.p.clone();if(x.k=='tron')w.copy(g.poste.g.localToWorld(g.v((t.vraiCx??t.Lm)-1.5,.87,0)));vise(x.p.x+a,x.p.z+b,w);if(s.pt===x&&!s.far){ok=1;break}}
+  if(g.ST[g.si]!=s||t.p>=t.ph.length)break;if(!ok){if(o.length<6)o.push('BLOQUE '+t.name+' '+x.k+' far '+s.far+' '+(s.pt?.k)+' '+g.cote.q);s.fini(x,t);continue}n++;const q=f(x,t);
+  if(x.k=='tape'){for(let i=0;i<4&&x.q<1&&x.q<q;i++){g.act();g.rel();for(let j=0;j<5;j++)g.step(.02)}}else{if(!x.mis&&(x.k=='vis'||x.k=='clou')){g.act();g.rel();g.step(.02)}g.act();for(let i=0;i<260&&x.q<q&&x.q<1;i++)g.step(.02);g.rel();g.step(.01)}}
+ return o.concat('gestes '+n+' prog '+s.prog().toFixed(3)).join('\n  ')};
+});
+const E2=async(n,f)=>{try{console.log(n,await p.evaluate(f))}catch(e){console.log(n,'ERREUR',e.message.slice(0,500))}};
+
+await E2('MURS',()=>{const g=__g;g.go('Monter les murs');const s=g.ST[g.si];s.Q.forEach((q,i)=>{if(i!=5){q.m=1;q.st=3}});const q=s.Q[5];q.m=1;q.st=2;q.tl=[0,.02,.05];s.sync();return 'rang '+s.c+' prog '+s.prog()+' '+(()=>{for(let i=0;i<4;i++)g.step(.02);return g.ST[g.si].t+' '+q.st})()});
+await p.evaluate(()=>{const g=__g;const D=g.cs[1],G=g.cs[0];window.D=D;window.G=G;g.xrOn=()=>{g.R.xr.isPresenting=true;for(const[c,h]of[[G,'left'],[D,'right']])c.src={handedness:h,gamepad:{axes:[0,0,0,0],buttons:[...Array(6)].map(()=>({pressed:false})),hapticActuators:[]}};g.setHand(D);g.cam.position.set(0,1.6,0)};window.pas=(n)=>{for(let i=0;i<n;i++)g.step(.02)};
+ window.pose=(k,q,rx=0)=>{D.bon=null;D.quaternion.identity();D.rotateX(rx);D.position.set(0,0,0);D.updateMatrix();D.updateMatrixWorld(true);const o=D.localToWorld(g.v(0,0,0)),t=D.localToWorld(g.v(...(g.TIP[k]||[0,0,0]))).sub(o);D.position.copy(g.rig.worldToLocal(q.clone().sub(t)));D.updateMatrix();D.updateMatrixWorld(true)}});
+const vr=async(nom,etape,f)=>E2(nom,f);
+await E2('VR RAILS',()=>{const g=__g;g.go('Rails et montants');g.livre();g.livraison.vide();g.xrOn();const s=g.ST[g.si],o=[];const t=s.L.find(t=>t.Lm);for(let k=0;k<3;k++){const kk=t.ph[t.p][0];let x=s.pts(t)[0],p=x.p.clone();if(x.k=='tron')p=g.poste.g.localToWorld(g.v(Math.floor(t.Lm*200)/200-1.5,.87,0));g.setV(p.x+(x.k=='tron'?.1:-Math.sign(p.x)*.5),p.z+(x.k=='tron'?.7:-Math.sign(p.z)*.5),0,0);pas(30);g.outils.prend(kk,D);const p0=t.p;for(let i=0;i<3;i++){pose(kk,p,x.k=='tron'?-1:-.9);pas(1)}g.act();for(let i=0;i<130&&t.p==p0;i++){pose(kk,p,x.k=='tron'?-1:-.9);pas(1)}g.rel();o.push(x.k+' q '+x.q.toFixed(2)+' p '+t.p+' cx '+t.cx+'/'+t.Lm+' '+g.cote.q)}return o.join('\n  ')});
+await E2('VR CARREAU',()=>{const g=__g;g.R.xr.isPresenting=false;g.go('Carreler la salle de bains');g.livre();g.colleC.plein();g.livraison.vide();g.xrOn();const s=g.ST[g.si],t=s.L[0],p=s.pts(t)[0].p.clone();g.setV(p.x+.2,p.z-.6,0,0);pas(30);g.outils.prend('platoir',D);for(let i=0;i<3;i++){pose('platoir',p,-.9);pas(1)}g.act();for(let i=0;i<90&&!t.p;i++){pose('platoir',p,-.9);pas(1)}g.rel();return 'p '+t.p+' '+g.cote.q+' reste colle '+g.colleC.n});
+await E2('VR BATT',()=>{const g=__g;g.batt.b=0;const w=g.batt.g.position.clone();g.setV(w.x+.2,w.z-.6,0,0);w.y+=.13;pas(10);D.quaternion.identity();D.bon=null;D.position.copy(g.rig.worldToLocal(w.clone().add(g.v(0,.01,.085))));D.updateMatrix();D.updateMatrixWorld(true);pas(3);return 'b '+g.batt.b.toFixed(2)});
+process.exit()
