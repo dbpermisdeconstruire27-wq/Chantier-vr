@@ -85,3 +85,12 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 - Nouvel objet : s'il ne doit pas bloquer (repère, fantôme, herbe), l'exclure dans `exclus()`.
 - Essais : `fuzz.js` (outils au hasard), `corps.js` (le corps bute), `tour.js` (toutes les zones restent accessibles à pied), `suivi.js` (marcher avec une longue pièce), `fzp.js` (photo marteau contre poteau).
 - `combles8` : on passe les fermettes par le vide vers z = ±1,14, vue baissée ; la tête ne traverse plus le toit. Fermes coupées ignorées. Essai : `long.js`.
+
+## Fluidité (28 décembre 2026)
+- `fonte` : les objets finis et immobiles sont dessinés en paquets. `unie` met dans une seule matière toutes les couleurs unies (couleur, brillant, métal, lumière rangés dans les points). La fusion se fait par petits morceaux (`file`), jamais en une image. Portes, meubles et engins au repos sont fondus aussi : avant de faire bouger un objet, appeler `fonte.libre(objet)`. Un objet fondu est sur la couche 31 : pour un `Raycaster` sur les originaux, `layers.enable(31)`.
+- `elague` : les branches de la maison où tout est fondu ou caché ne sont pas parcourues au dessin. Dessiner avec `elague.rend(dt)`, pas `R.render`.
+- `petit9` : ce qui serait trop petit à l'écran n'est pas dessiné ; petits détails fondus cachés de loin.
+- Ombres : 9 lectures au lieu de 16, redessinées au plus 6 fois par seconde en VR, carte de 2048.
+- VR : 72 images par seconde demandées, finesse 1,05 au départ, `mesure` allège l'herbe et les détails si l'image traîne.
+- Mesuré à la fin du chantier, devant la maison : 1768 dessins par image avant, 600 après ; avec les ombres, dans le séjour : 2425 avant, 845 après. Pas mesuré dans un vrai casque.
+- Essais : `mes.js` (nombre de dessins), `fus.js` (rien ne manque, rien en double), `vis.js` (photos ; `F=ancienne.html O=av` pour comparer), `rest.js` (ce qui reste dessiné à part). Un seul essai lourd à la fois (mémoire).

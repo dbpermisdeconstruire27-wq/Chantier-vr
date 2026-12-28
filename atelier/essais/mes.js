@@ -1,0 +1,7 @@
+console.log(await p.evaluate(()=>{const g=__g,o=[],R=g.R;const T=THREE;const inf=()=>{const i=R.info.render;return i.calls+' appels '+(i.triangles/1000|0)+'k tri'};R.info.autoReset=false;g.brins.vr();g.scene.userData.gr.forEach(o=>o.count=g.elague?260:320);
+for(const[k,x,z,h]of[[0,0,9,0],[30,-3,3,0],[76,0,9,0],[100,-3,1,0],[126,0,2,0],[168,2,12,0],[168,-3,2,0]]){if(g.si<k)g.jump(k);g.setV(x,z,h,0);for(let i=0;i<140;i++)g.step(.03);if(g.elague)for(let i=0;i<20;i++)g.elague.rend(.03);
+ const L=[];for(let a=0;a<4;a++){g.setV(x,z,a*Math.PI/2,0);g.step(.01);R.shadowMap.needsUpdate=false;const au=R.shadowMap.autoUpdate;R.shadowMap.autoUpdate=false;R.info.reset();(g.elague?(window.__no=1,g.elague.rend(.02)):R.render(g.scene,g.cam));const s=inf();L.push(s)}
+ R.shadowMap.needsUpdate=true;R.info.reset();(g.elague?(window.__no=1,g.elague.rend(.02)):R.render(g.scene,g.cam));const w=inf();
+ let t=performance.now();for(let i=0;i<200;i++)g.step(.014);const js=(performance.now()-t)/200;t=performance.now();for(let i=0;i<60;i++)g.scene.updateMatrixWorld();const um=(performance.now()-t)/60;let n=0,vis=0,mm=0,lum=0;const M=new Set();g.scene.traverse(q=>{n++;if(q.isMesh)mm++;if(q.isLight&&q.visible&&q.intensity>0)lum++});g.scene.traverseVisible(q=>{vis++;if(q.isMesh&&q.layers.mask==1)M.add(q.material)});
+ o.push(k+' ['+x+','+z+'] '+L.join(' | ')+' || avec ombre '+w+' || js '+js.toFixed(2)+' matrices '+um.toFixed(2)+' ms, objets '+n+' visibles '+vis+' mat '+M.size+' lum '+lum+' prog '+R.info.programs.length)}
+return o.join('\n')}));process.exit()

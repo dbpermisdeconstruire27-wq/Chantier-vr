@@ -1,0 +1,12 @@
+console.log(await p.evaluate(()=>{const g=__g,o=[];const R=g.R,rr=R.render.bind(R);let vus=null;const T=THREE;
+ R.render=(s,c)=>{s.updateMatrixWorld();if(vus){vus.clear();(function v(x){if(!x.visible)return;if(x.isMesh&&x.layers.mask&1)vus.add(x);x.children.forEach(v)})(s)}};
+ const run=n=>{for(let i=0;i<n;i++){g.step(.02);g.elague.rend(.02)}};g.jump(168);g.setV(-1.5,2,0,0);run(400);
+ const s0=()=>g.fonte.GR.length+' groupes '+g.fonte.GR.reduce((a,q)=>a+q.L.length,0)+' objets élagués '+g.elague.n;o.push('au repos '+s0());
+ let ids=new Set(g.fonte.GR);run(600);o.push('après 12 s : '+s0()+' groupes refaits '+g.fonte.GR.filter(q=>!ids.has(q)).length);
+ vus=new Set();const tout=()=>{/* chaque maille visible est dessinée, seule ou fondue */run(1);const Z=new Set(g.fonte.Z.children);let man=0,dbl=0,n=0;const F=new Set();for(const q of g.fonte.GR){if(!vus.has(q.me))man+=100;q.L.forEach(x=>F.add(x.o))}g.scene.traverseVisible(x=>{if(!x.isMesh||Z.has(x))return;n++;const d=vus.has(x),f=F.has(x);if(!d&&!f&&x.layers.mask&1)man++;if(d&&f)dbl++;if(!d&&!f&&x.layers.mask==(1<<31|0))man++});return n+' mailles, manquantes '+man+', en double '+dbl};
+ o.push('contrôle '+tout());
+ const d=g.gonds.find(q=>q.y>.9&&q.a<.05);const L=[];d.o.traverse(x=>x.isMesh&&L.push(x));o.push('porte : fondues '+L.filter(x=>x.fondu).length+'/'+L.length);d.va=d.max;run(3);o.push('pendant ouverture fondues '+L.filter(x=>x.fondu).length+' a '+d.a.toFixed(2)+' '+tout());run(300);o.push('ensuite '+s0()+' '+tout());
+ const m=g.manitou.g.position;const ML=[];g.manitou.g.traverse(x=>x.isMesh&&ML.push(x));o.push('manitou fondu '+ML.filter(x=>x.fondu).length+'/'+ML.length);g.setV(m.x+4,m.z,0,0);run(3);o.push('près : '+ML.filter(x=>x.fondu).length+' '+tout());g.setV(0,14,0,0);run(300);o.push('loin : '+ML.filter(x=>x.fondu).length+' '+tout());
+ const f=g.furn.find(q=>q.name=='Fauteuil')||g.furn[0];f.position.x+=.5;run(200);o.push('meuble déplacé à la main '+tout()+' '+s0());f.visible=false;run(150);o.push('caché '+tout());f.visible=true;run(2);o.push('remontré '+tout());run(200);o.push('fin '+s0()+' '+tout());
+ vus=null;let n=0,t=performance.now();for(let i=0;i<200;i++)g.elague.rend(.0);o.push('parcours élagué '+((performance.now()-t)/200).toFixed(2)+' ms');t=performance.now();for(let i=0;i<200;i++)g.scene.updateMatrixWorld();o.push('sans '+((performance.now()-t)/200).toFixed(2));
+ return o.join('\n')}));process.exit()
