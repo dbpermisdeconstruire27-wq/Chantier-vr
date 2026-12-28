@@ -107,7 +107,7 @@ const sun=new T.DirectionalLight(0xffe2b8,4.6);sun.position.copy(sunD).multiplyS
 sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13,near:5,far:80});sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;scene.add(sun);
 const sonde=new T.LightProbe();scene.add(sonde);scene.add(new T.HemisphereLight(0xcfe3f7,0x8a7a62,.12));
 /* ---------- matières et modèles Poly Haven (CC0) ---------- */
-const PK0=await(async()=>{const q=await fetch('pack.bin?v=1798435879');if(!q.ok)throw Error('pack '+q.status);const rd=q.body.getReader(),L=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;L.push(value);n+=value.length;$('#msg').textContent='Chargement : '+(n/1e6).toFixed(0)+' Mo sur 25'}const u=new Uint8Array(n);let o=0;for(const x of L){u.set(x,o);o+=x.length}$('#msg').textContent='Préparation du chantier…';return u.buffer})();
+const PK0=await(async()=>{const q=await fetch('pack.bin?v=1798438617');if(!q.ok)throw Error('pack '+q.status);const rd=q.body.getReader(),L=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;L.push(value);n+=value.length;$('#msg').textContent='Chargement : '+(n/1e6).toFixed(0)+' Mo sur 25'}const u=new Uint8Array(n);let o=0;for(const x of L){u.set(x,o);o+=x.length}$('#msg').textContent='Préparation du chantier…';return u.buffer})();
 const pkH=new DataView(PK0).getUint32(0,true),pkI=JSON.parse(new TextDecoder().decode(new Uint8Array(PK0,4,pkH))),raw=n=>PK0.slice(4+pkH+pkI[n][0],4+pkH+pkI[n][0]+pkI[n][1]);
 const tcache={},tex=(f,srgb,noflip)=>tcache[f]??=createImageBitmap(new Blob([raw(f)],{type:f.endsWith('png')?'image/png':'image/jpeg'}),{imageOrientation:noflip?'none':'flipY',premultiplyAlpha:'none',colorSpaceConversion:'none'}).then(b=>{const t=new T.Texture(b);t.flipY=false;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=T.SRGBColorSpace;t.needsUpdate=true;return t});
 const pbr=async(n,m,o={},d=n)=>{const q=await Promise.all([tex(d+'_d.jpg',1),tex(n+'_n.jpg'),tex(n+'_a.jpg')]);const[a,b,c]=q.map(t=>{const k=t.clone();k.repeat.set(1/m,1/m);k.needsUpdate=true;return k});return new T.MeshStandardMaterial({map:a,normalMap:b,roughnessMap:c,aoMap:c,roughness:1,...o})};
@@ -595,7 +595,7 @@ const LIV={'Implanter la maison':3,'Poser le coffrage':2,"Monter l'échafaudage"
 const depot={cg:G()};scene.add(depot.cg);
 /* deux pièces se recouvrent-elles vues de dessus ? (rectangles tournés) */
 const recouvre=(a,b)=>{const ax=r=>[[Math.cos(r),-Math.sin(r)],[Math.sin(r),Math.cos(r)]],A=ax(a.r),B=ax(b.r),dx=b.x-a.x,dz=b.z-a.z;for(const[u,v]of[...A,...B]){const d=Math.abs(dx*u+dz*v),p=(K,q)=>Math.abs(K[0][0]*u+K[0][1]*v)*q.hx+Math.abs(K[1][0]*u+K[1][1]*v)*q.hz;if(d>p(A,a)+p(B,b)-.012)return false}return true};
-const livraison={L:[],reveil:0,
+const livraison={L:[],main:[],reveil:0,
  /* pièces identiques : même nom, mêmes dimensions -> interchangeables */
  meme(a,b){if(a==b)return true;if(a.fam&&a.fam==b.fam)return true;const n=t=>(t.name||'?').replace(/ \d+$/,'');if(!a.o||!b.o||n(a)!=n(b))return false;const q=t=>t.q3??=couche(t.m2||t.o,4.4),A=q(a),B=q(b),e=(x,y)=>Math.abs(x-y)<=.004+.01*Math.max(x,y);return e(A.l,B.l)&&e(A.m,B.m)&&e(A.h,B.h)},
  va(t){return this.main.includes(t)||!t.ph[t.p]?.[0]&&t.p<t.ph.length&&this.main.some(m=>this.meme(m,t))},
