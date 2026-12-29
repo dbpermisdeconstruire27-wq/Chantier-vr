@@ -125,3 +125,7 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 - Tuiles béton anthracite à deux ondes (`argile`, `geoT`). Parquet sans joint visible, « Parquet sous les portes » remplace les barres de seuil.
 - `morceau()` : bouton « Faire ce morceau » (téléphone et menu), avance l'étape par petites parties. `robs()` ajoute chaque robinet dès qu'il est posé.
 - Essais : `retours29.js`, `retours29b.js`, `retours29c.js` (choisir avec `T=seau`, `T=remb`…).
+
+### 29 décembre, matin : scie du TMS et trémie dégagée
+- **Poser le TMS** : panneaux entiers 1,20 × 1 m d'abord (le sens est choisi pour faire le moins de coupes), puis panneaux de bord « à scier ». Le panneau entier se pose à cheval sur ses voisins, sur quatre cales ; on scie le long du trait (`k:'lscie'`, `lig`, vitesse `vl`), la chute disparaît et la bande descend à sa place (`fin`). Bande périphérique en dernier. `nc:1` = ne pas fusionner la pièce au départ.
+- **Trémie** : aucun câble, tuyau ou gaine ne traverse le rond (centre -1.5 / 1.2, rayon .745). `parHaut` passe par l'axe de la cloison (`XC7`) et `parHaut2` derrière la trémie pour la douche. Le masque `TROU` est retiré des tuyaux et des gaines : un passage fautif se verrait. Contrôle : `essais/retours29d.js` (distance mini au centre).
