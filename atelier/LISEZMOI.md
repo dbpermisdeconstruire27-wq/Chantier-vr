@@ -108,3 +108,20 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 - Nouvelle étape « Solivage du garage » (170 étapes). Piscine 9,2 m (`PI`), abri dans l'angle (`AB`), potager avancé (`POT7`), `remise()` le long de la haie gauche. Accès : talus `ju` autour des cailloux.
 - Panneau des matériaux retiré : le choix est au téléphone. Les meubles ne se prennent plus à la fin.
 - Essais : `lacher.js` (rien ne reste collé, toutes étapes), `telephone.js`, `prises.js`, `commandes.js`, `photo.sh '[["nom","étape",[oeil],[cible],angle,"code"]]'`.
+
+## Retours du joueur, nuit du 28 au 29 décembre 2026
+- **Plus de journées, de nuit, de pluie, de gel ni de séchage** : `jour` et `meteo` n'existent plus, la colle et le joint ne durcissent plus. Ne pas les remettre sans accord.
+- **Tenue en main (casque)** : `held.pz` = sens de la main (`mainM`) : `marteau`, `seau`, `barre7` (dans le poing), `plat7` (sur la paume), `agglo7` (par l'arête), `taloche7`. `tenir7` choisit selon la forme de la pièce livrée. `pendu`/`pendule` : seau pendu par sa poignée. Le retard dû au poids (`poids`) se calcule autour du joueur : marcher au joystick ne décroche plus rien.
+- **`poing(c)`** sur une étape : la poignée lâche ou reprend (seau, sac, agglo). `rendre()` : agglo reposé sur sa palette.
+- **Coupe au cutter** : un point avec `lig:()=>[a,b]` se coupe en suivant une ligne (`ligneQ`, `trait7`).
+- **Chaises** : `chaise7`, deux chaises droites (contre le garage, et en face), étape « Enlever les chaises » avant de tasser.
+- **Ligatures** : `ferraille()` calcule les vrais croisements de barres ; chaînages liés aux aciers verticaux.
+- **Toupie-pompe** : `toupie` avec flèche de quatre bras (`forme`), cercle posé au fond de la tranchée.
+- **Reboucher** : `cordon7` (terre au bord des trous) et `pousser7` (pousser à la pelle ou à la lame), pour les trois étapes de rebouchage.
+- **Échelles** : `el7` = longueur selon le plancher ; cinq accès dehors (`EL.e`), `ech.pied()` = la plus proche.
+- Aiguille vibrante, tuiles à raccrocher et étape « Renforcer la charpente » enlevées. Fermettes de comble habitable dès le départ (`hab` dans `truss`), `ET.coupe` vaut toujours 10.
+- « Fenêtres de toit » se fait maintenant depuis le toit, juste après la couverture.
+- Matière d'un plafond ou d'un tuyau qui passe à l'escalier : lui mettre `fx(m,'TROU')`, sinon elle bouche le trou.
+- Tuiles béton anthracite à deux ondes (`argile`, `geoT`). Parquet sans joint visible, « Parquet sous les portes » remplace les barres de seuil.
+- `morceau()` : bouton « Faire ce morceau » (téléphone et menu), avance l'étape par petites parties. `robs()` ajoute chaque robinet dès qu'il est posé.
+- Essais : `retours29.js`, `retours29b.js`, `retours29c.js` (choisir avec `T=seau`, `T=remb`…).
