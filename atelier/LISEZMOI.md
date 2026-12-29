@@ -129,3 +129,14 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 ### 29 décembre, matin : scie du TMS et trémie dégagée
 - **Poser le TMS** : panneaux entiers 1,20 × 1 m d'abord (le sens est choisi pour faire le moins de coupes), puis panneaux de bord « à scier ». Le panneau entier se pose à cheval sur ses voisins, sur quatre cales ; on scie le long du trait (`k:'lscie'`, `lig`, vitesse `vl`), la chute disparaît et la bande descend à sa place (`fin`). Bande périphérique en dernier. `nc:1` = ne pas fusionner la pièce au départ.
 - **Trémie** : aucun câble, tuyau ou gaine ne traverse le rond (centre -1.5 / 1.2, rayon .745). `parHaut` passe par l'axe de la cloison (`XC7`) et `parHaut2` derrière la trémie pour la douche. Le masque `TROU` est retiré des tuyaux et des gaines : un passage fautif se verrait. Contrôle : `essais/retours29d.js` (distance mini au centre).
+
+## Maison d'architecte (29 décembre 2026, soir)
+- Demandé par le joueur : quatre nouvelles maisons, **une par une, très détaillées**. La maison d'architecte est la première. Ensuite, dans l'ordre à voir avec lui : longère en pierre, chalet en bois, villa provençale, maison normande à colombages.
+- Même fichier. `MA` = 1 quand `localStorage['chantier-maison']` vaut `archi`. Chaque maison garde sa sauvegarde (clés `grande*`, `chantier-defauts`, `chantier-choix` préfixées par `archi-`). Choix sur l'écran d'accueil et dans le menu (« Changer de maison ») ; la page se recharge.
+- Fondations, murs du bas, cloisons, réseaux et finitions du rez-de-chaussée sont les étapes de la maison familiale, avec d'autres ouvertures (`OP`). Tout le neuf est dans le bloc `MA8`, juste avant `const NO=`. La liste des étapes est refaite dans `if(MA){…}` : `OTE` = étapes retirées, `MA8.T1` = étapes de structure ajoutées après les chaînages. 165 étapes.
+- `ST.findIndex` d'un titre absent rend 1e9 (jamais atteint), sauf les équivalents de `AL8`. Une nouvelle maison doit faire pareil.
+- Hauteurs : `Y0` plancher haut (3,18 m), `U` volume de l'étage, toit haut 6,12. Niveaux de travail `Z8` : `a1` plancher et toit bas, `a2` toit haut, `a3` échafaudage de l'étage ; échelles `EL8`. Une passerelle relie le toit du garage à la terrasse.
+- Manitou : `leve()` lève la vraie pièce (`t.fg` = quelle pièce va où).
+- Lumière : `jourA` remplace dans le shader les fenêtres et l'étage. Si une ouverture bouge, changer aussi `jourA`.
+- Piscine : `PI.yt` (haut des murs), `PI.nr` (rangs), film d'eau `MA8.film`.
+- Essais : mettre `MA=1` devant la commande. `joueur-archi.js` (tous les gestes neufs), `marche-archi.js` (Manitou, échelles, passerelle, terrasse), `beton-archi.js` (pompe jusqu'aux coins). `g7.js` et la visite du client passent dans les deux maisons.
