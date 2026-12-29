@@ -13,6 +13,6 @@ await p.evaluate(()=>{const g=__g;
  return o.concat('gestes '+n+' prog '+s.prog().toFixed(3)).join('\n  ')};
 });
 const E2=async(n,f)=>{try{console.log(n,await p.evaluate(f))}catch(e){console.log(n,'ERREUR',e.message.slice(0,500))}};
-const T1=process.argv[2]?JSON.parse(process.argv[2]):await p.evaluate(()=>[...__g.MA8.T1.map(q=>q[0]),"Escalier de l'étage","Isoler les murs de l'étage","Plaques de l'étage","Finir l'étage",'Construire la piscine','Enduire et équiper la piscine','Carreler la piscine','Débordement de la piscine','Remplir la piscine']);
+const T1=process.argv[2]?await (process.argv[2][0]=='['?JSON.parse(process.argv[2]):(n=>p.evaluate(([a,b])=>__g.ST.slice(a,b).map(q=>q.t),n))(process.argv[2].split('-').map(Number))):await p.evaluate(()=>[...__g.MA8.T1.map(q=>q[0]),"Escalier de l'étage","Isoler les murs de l'étage","Plaques de l'étage","Finir l'étage",'Construire la piscine','Enduire et équiper la piscine','Carreler la piscine','Débordement de la piscine','Remplir la piscine']);
 for(const n of T1)await E2(n,`(()=>{const g=__g;for(let i=0;i<60;i++)g.step(.05);g.go(${JSON.stringify(n)});g.etage.va(g.ST[g.si].etage?2:0);g.step(.02);g.ech.haut=g.ech.on();const s=g.ST[g.si];if(s.t!=${JSON.stringify(n)})return 'PAS LA BONNE '+s.t;if(!s.L)return 'sans pièces';if(!s.avecGrue&&g.livraison.et!='dech')g.livre();g.step(.02);const t0=performance.now();return s.L.length+' pièces '+joue(520,()=>{g.colleC?.plein();return 1})+' '+((performance.now()-t0)/1000|0)+' s'})()`);
 process.exit()
