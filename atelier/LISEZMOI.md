@@ -140,3 +140,6 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 - Lumière : `jourA` remplace dans le shader les fenêtres et l'étage. Si une ouverture bouge, changer aussi `jourA`.
 - Piscine : `PI.yt` (haut des murs), `PI.nr` (rangs), film d'eau `MA8.film`.
 - Essais : mettre `MA=1` devant la commande. `joueur-archi.js` (tous les gestes ; `40-60` = de l'étape 40 à 60), `marche-archi.js` (Manitou, échelles, passerelle, terrasse), `tour-archi.js` (toutes les pièces accessibles à pied), `beton-archi.js` (pompe jusqu'aux coins). `g7.js` et la visite du client passent dans les deux maisons.
+- **Décoration (29 décembre, fin de soirée)** : 171 étapes. Six étapes neuves : Habiller les murs, Rideaux et lampes, Cadres miroir et étagères, Décorer la maison, Décorer la suite, Coin piscine. Fonctions `mursD`, `ridL`, `cadresD`, `objetsD`, `suiteD`, `coinP` dans `MA8` ; aides réutilisables : `toile` (tableaux inventés), `accroche` (deux clous et niveau), `rideaux`, `vase`, `livres`, `olivier`, `panier`, `rond`.
+- **Terrain** : `LAC` (=`MA`) remplace le voisinage de derrière par un lac (`lac7` : eau, plage, ponton, barque, roseaux, arbres en face) et les maisons voisines par des maisons à toit plat. Chaque maison suivante doit avoir son propre lieu.
+
