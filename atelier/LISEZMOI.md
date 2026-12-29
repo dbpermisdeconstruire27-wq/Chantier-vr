@@ -141,5 +141,15 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 - Piscine : `PI.yt` (haut des murs), `PI.nr` (rangs), film d'eau `MA8.film`.
 - Essais : mettre `MA=1` devant la commande. `joueur-archi.js` (tous les gestes ; `40-60` = de l'étape 40 à 60), `marche-archi.js` (Manitou, échelles, passerelle, terrasse), `tour-archi.js` (toutes les pièces accessibles à pied), `beton-archi.js` (pompe jusqu'aux coins). `g7.js` et la visite du client passent dans les deux maisons.
 - **Décoration (29 décembre, fin de soirée)** : 171 étapes. Six étapes neuves : Habiller les murs, Rideaux et lampes, Cadres miroir et étagères, Décorer la maison, Décorer la suite, Coin piscine. Fonctions `mursD`, `ridL`, `cadresD`, `objetsD`, `suiteD`, `coinP` dans `MA8` ; aides réutilisables : `toile` (tableaux inventés), `accroche` (deux clous et niveau), `rideaux`, `vase`, `livres`, `olivier`, `panier`, `rond`.
-- **Terrain** : `LAC` (=`MA`) remplace le voisinage de derrière par un lac (`lac7` : eau, plage, ponton, barque, roseaux, arbres en face) et les maisons voisines par des maisons à toit plat. Chaque maison suivante doit avoir son propre lieu.
+- **Terrain (remplacé la même nuit, voir plus bas)** : `LAC` (=`MA`) remplaçait le voisinage de derrière par un lac (`lac7` : eau, plage, ponton, barque, roseaux, arbres en face) et les maisons voisines par des maisons à toit plat. Chaque maison suivante doit avoir son propre lieu.
+
+## Un lieu et une maison par choix (nuit du 29 au 30 décembre 2026)
+- Demande du joueur : chaque maison sur un terrain qui n'a rien à voir (décor, forme du terrain, allée, portail, clôture, arbres, piscine, pièces). Les étapes de structure peuvent rester les mêmes.
+- `MAISON` : `famille`, `archi`, `chalet`, `longere`, `provence`, `normande`. `LX` = son lieu (`LIEUX[...]`, en haut du fichier) : `ciel` (image `ciel-*.jpg`, faite par `atelier/matieres/ciel.py`), `H(x,z)` relief autour du terrain, `eau`, `lot` (limites, polygone convexe), `arb` (arbres : pin, cypres, sapin, olivier, pommier, peuplier, chene, buisson, lavande), `allee` (dalles [x0,x1,z0,z1]), `voiture`, `borne`, `cloture` (modèle dans `CLO8`), `plants`, `deco`, `def8` (couleurs de départ).
+- `lieu7` dessine le relief, la route et l'eau. L'ancien quartier et le lac ne servent plus qu'à la maison familiale (quartier) ; le lac est retiré.
+- `PL` = plan d'une maison à toit en pente (`plan8` : profondeur `D`, garage `ga`, porte de service `s0`, séparation `xs`, portes `p1` `p2`, passage `ouvert`, fenêtres `OP`, meubles `FP`). `PR` = garage en retrait (archi et ces quatre-là). `jourP` écrit la lumière du jour d'après le plan.
+- `HB8` : murs, extérieurs et décoration. `FAB8.<maison>` rend `OTE` (étapes retirées) et `APRES` (étapes ajoutées après une étape). Aides : `peau` (habillage de façade), `pigno`, `volB`, `accroche`, `rideaux`, `toile`, `vase`…
+- La porte de service ne doit pas tomber entre z -1,8 et -0,4 : la nourrice d'eau est là.
+- Limite : cuisine, WC, salle de bain et petite chambre restent du même côté dans les quatre maisons à toit en pente (réseaux communs). L'étage sous le toit est le même.
+- Essais : `MA=chalet` (ou autre) devant la commande. `tour-plans.js` : toutes les pièces à pied.
 

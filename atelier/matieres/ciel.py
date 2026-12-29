@@ -42,7 +42,7 @@ def ciel(nom,nuage=.35,sol='mer',monts=None,graine=1):
     for (h,base,couleur,brume,fen,se,fr) in monts or []:
         r=np.random.default_rng(se);x=np.linspace(0,2*np.pi,W2,endpoint=False);p=np.zeros(W2);a=1.
         for k in range(1,9):
-            f0=fr*2**(k-1);ph=r.random()*6.28;q0=np.sin(x*round(f0)/2+ph+.6*np.sin(x*round(f0*.7)+ph*2));p+=a*((1-np.abs(q0)) if h>.05 else q0);a*=.5
+            f0=fr*2**(k-1);ph=r.random()*6.28;q0=np.sin(x*round(f0)/2+ph+.6*np.sin(x*round(f0*.7)+ph*2));p+=a*((1-np.abs(q0)) if h>.05 else q0);a*=(.4 if h>.12 else .5)
         p=(p-p.min())/(p.max()-p.min());w=np.zeros(W2)
         for (a0,b0,sd) in fen:
             d=np.minimum(np.clip((np.arange(W2)/W2-a0)/sd,0,1),np.clip((b0-np.arange(W2)/W2)/sd,0,1));w=np.maximum(w,d*d*(3-2*d))
@@ -68,7 +68,7 @@ def ciel(nom,nuage=.35,sol='mer',monts=None,graine=1):
 import sys
 T=(.0,1.,.001)
 D={'mer':lambda:ciel('ciel-mer.jpg',.4,'mer',[(.10,.02,(.42,.46,.5),.62,[(.58,.95,.1)],4,14),(.06,.012,(.36,.42,.33),.4,[(.62,.9,.06)],8,22),(.014,.003,(.5,.55,.6),.75,[(.02,.13,.03)],5,30)]),
-'montagne':lambda:ciel('ciel-montagne.jpg',.55,(.12,.19,.08),[(.34,.05,(.40,.44,.50),.42,[(-.1,1.1,.001)],11,9),(.24,.03,(.30,.35,.38),.25,[(-.1,1.1,.001)],15,12),(.10,.02,(.13,.21,.14),.22,[(-.1,1.1,.001)],21,16)],7),
+'montagne':lambda:ciel('ciel-montagne.jpg',.55,(.12,.19,.08),[(.25,.05,(.40,.44,.50),.45,[(-.1,1.1,.001)],11,7),(.17,.03,(.30,.35,.38),.28,[(-.1,1.1,.001)],15,9),(.10,.02,(.13,.21,.14),.22,[(-.1,1.1,.001)],21,16)],7),
 'campagne':lambda:ciel('ciel-campagne.jpg',.95,(.30,.36,.14),[(.035,.012,(.36,.46,.44),.55,[(-.1,1.1,.001)],31,5),(.02,.004,(.30,.42,.2),.3,[(-.1,1.1,.001)],33,7)],12),
 'provence':lambda:ciel('ciel-provence.jpg',.12,(.45,.42,.24),[(.115,.02,(.52,.50,.55),.55,[(-.1,1.1,.001)],41,5),(.06,.012,(.40,.43,.27),.38,[(-.1,1.1,.001)],43,8)],17),
 'normandie':lambda:ciel('ciel-normandie.jpg',1.0,(.17,.30,.10),[(.03,.02,(.30,.42,.36),.5,[(-.1,1.1,.001)],51,4),(.03,.006,(.17,.29,.13),.25,[(-.1,1.1,.001)],53,9)],23)}
