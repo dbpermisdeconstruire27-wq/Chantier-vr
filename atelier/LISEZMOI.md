@@ -150,6 +150,15 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 - `PL` = plan d'une maison à toit en pente (`plan8` : profondeur `D`, garage `ga`, porte de service `s0`, séparation `xs`, portes `p1` `p2`, passage `ouvert`, fenêtres `OP`, meubles `FP`). `PR` = garage en retrait (archi et ces quatre-là). `jourP` écrit la lumière du jour d'après le plan.
 - `HB8` : murs, extérieurs et décoration. `FAB8.<maison>` rend `OTE` (étapes retirées) et `APRES` (étapes ajoutées après une étape). Aides : `peau` (habillage de façade), `pigno`, `volB`, `accroche`, `rideaux`, `toile`, `vase`…
 - La porte de service ne doit pas tomber entre z -1,8 et -0,4 : la nourrice d'eau est là.
-- Limite : cuisine, WC, salle de bain et petite chambre restent du même côté dans les quatre maisons à toit en pente (réseaux communs). L'étage sous le toit est le même.
+- L'étage sous le toit est le même dans la longère, la villa et la maison normande. Le chalet a son propre étage (voir la partie suivante).
 - Essais : `MA=chalet` (ou autre) devant la commande. `tour-plans.js` : toutes les pièces à pied.
 
+## Cuisines, salles de bain, toilettes et étage du chalet (30 décembre 2026, matin)
+- Demande du joueur : couleur et type de cuisine, type de salle de bain et de toilettes différents dans chaque maison, plans différents ; chalet avec un vrai étage sur toute la longueur, 2,50 m sous plafond, qui donne sur le balcon.
+- **Place des pièces** : `plan8` prend `rr` = quelle pièce va [fond milieu, fond droite, devant milieu, devant droite] parmi `ch1 ch2 ch3 sdb`, `xb` (séparation de devant), `p3` `p4` (portes de devant), `FN` (fenêtres de devant). `PL.PO` = porte de chaque pièce. Prises, interrupteurs, lampes, thermostats, visite du client et lumière du jour (`jourP`) se calculent ; `ex` corrige un point à la main.
+- **Cuisine** : dessinée contre le mur de devant, puis portée par `KL` (pièces et gestes), `KO` (objet), `KV` (point) vers `cui:{x,z,a,ext}` = évier au mur, angle, mur extérieur ou non (`ext` : hotte percée dehors). Un point posé sur les tréteaux doit passer par `KI`.
+- **Salle de bain** : la douche est au coin fond droite de la pièce (`DX`, `DZ`). `EV9` trace les évacuations depuis le plan ; `baig` ajoute la baignoire (évacuation et arrivée d'eau).
+- **Genres** : bloc `N9` (`V9({maison:...})`) : plan de travail `plan9`, portes `porte9`, robinets `rob9`, évier, cuisinière `cuis9`, hotte `hot9`, dessus du plan `haut9`, carreaux `PB9`, WC `wc9`, lavabo `lav9`, baignoire `bain9`. Couleurs de cuisine propres à chaque maison dans `C1.cuisine`.
+- **Étage du chalet** : `HE` = 2,76 m ajoutés à `TOP` (toit, échafaudage `PH`, gouttières suivent). Tout est dans `FAB8.chalet` (poutres, plancher, murs en rondins `MC`, cloisons `PC`, plafond, salle de bain, portes de grange) ; `H8()` rend les niveaux, échelles et passages, comme `MA8`. Le balcon (`auvent`) est au niveau du plancher ; on y va quand la baie est ouverte.
+- Couverture : nombre de rangs (`p.nr`) et pas (`TP0`) calculés selon la pente ; avant, il manquait un rang au faîtage dans les maisons plus profondes.
+- Essais : `controle-plans.js` (prises sur un mur, meubles qui se gênent), `tour-plans.js`, `tour-chalet.js` (escalier, chambres, balcon, salle de jeux).

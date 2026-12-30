@@ -5,7 +5,7 @@ console.log(await p.evaluate(()=>{const g=__g,o=[];
  suivre("Monter le soubassement",'tour dehors',[[-10,D+3.6],[2,D+3.6],[8.6,D+.8],[8.6,-D-2.2],[0,-D-2.4],[-9,-D-2.2],[-14.2,-3],[-14,6]]);
  suivre("Murs jusqu'aux linteaux",'échaf dedans',[[-3,D-.6],[-6.6,D-.6],[-6.6,0],[-6.6,.6-D],[0,.6-D],[6.6,.6-D],[6.6,0],[6.6,D-.6],[2,D-.6]],1);
  suivre("Rails et montants",'pièces',[[.18,D+2.4],[.18,3],[-.1,zc],[-3,0],[-6,-3]]);
- const pi=[[.2,D-1.4],[.2,zc],[1.66,zc],[1.66,zc+1.4],[1.66,zc],[2.82,zc],[2.82,zc+1.6],[2.82,zc],[m,zc],[m,-1.5],[m,zc],[5,zc],[5,zc+1.4],[5,zc],[.2,zc],[-1.6,zc],[-2.4,-1.3],...(P.p1?[[-1.6,zc],[c(P.p1),zc],[c(P.p1),-1.4],[c(P.p1),zc],[-1.6,zc]]:[[-1.5,-2.1],[.3,-2.1],[-1.5,-2.1]]),[-2.4,1.75+D-4.75],[-5.9,1.75+D-4.75],...(P.SV<0?[[-6.2,-.9]]:[]),[-5.9,P.SV],[-8.6,P.SV],[-9.5,P.ga[0]+2]];
+ const O=P.PO,z0=.1,pi=[[.2,D-1.4],[.2,z0]];for(const[k,d]of Object.entries(O).filter(q=>q[1]).sort((a,b)=>a[1][0]-b[1][0])){const x=c(d),v=I[k][2]>0;pi.push([x,z0],[x,v?I[k][2]+(k=='wc'?.5:.95):-1.45],[x,z0])}pi.push([.2,z0],[-1.6,.05],[-2.4,-.4]);if(P.ouvert)pi.push([-1.7,c(P.ouvert)],[0,c(P.ouvert)],[-1.7,c(P.ouvert)],[-2.4,-.4]);pi.push([-5.9,-.4],[-5.9,P.SV],[-8.6,P.SV],[-9.5,P.ga[0]+2]);
  suivre("Carreler la salle de bains",'pièces',pi);suivre("Semer le gazon",'meublé',pi);
  suivre("Semer le gazon",'jardin',[[0,9.4],[6.4,13],[7.6,20],[-4,22],[-12,18],[-14.5,9],[-16.5,0],[-15,-12],[-4,-20],[4,-20],[7,-9],[9.4,-3],[9.4,4]]);
  return o.join('\n')}));process.exit()
