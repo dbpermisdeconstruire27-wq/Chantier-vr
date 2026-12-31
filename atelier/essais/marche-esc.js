@@ -1,0 +1,6 @@
+// monter et descendre l'escalier à pied, dans chaque maison (MA=...)
+console.log(process.env.MA,await p.evaluate(()=>{const g=__g,E=g.ESC,o=[];g.jump(g.ST.findIndex(s=>s.t=="Escalier de l'étage")+1);for(let i=0;i<40;i++)g.step(.03);
+ const va=(x,z,n=160)=>{for(let i=0;i<n;i++){const e=g.eye(),d=Math.hypot(x-e.x,z-e.z);if(d<.08)return 1;const ry=g.rig.position.y;g.setV(e.x,e.z,Math.atan2(-(x-e.x),-(z-e.z)),0);g.rig.position.y=ry;g.keys.KeyW=1;g.step(.02);if(i%4==0)g.scene.updateMatrixWorld()}g.keys.KeyW=0;return 0};
+ const dep=[E.d[0]-E.v[0]*.45,E.d[1]-E.v[1]*.45],arr=[E.fin[0]+E.vf[0]*.6,E.fin[1]+E.vf[1]*.6];g.etage.va(0);g.garde7.oublie();g.setV(...dep,0,0);for(let i=0;i<30;i++)g.step(.03);let bl=[];
+ for(let tour=0;tour<2;tour++){for(let k=0;k<E.M.length;k++)if(!va(...E.M[k].m))bl.push('monte '+k+' à '+g.eye().x.toFixed(2)+','+g.eye().z.toFixed(2)+' st'+g.etage.st);if(!va(...arr))bl.push('arrivée');for(let i=0;i<20;i++)g.step(.03);o.push('haut st'+g.etage.st+' y'+g.solY.toFixed(2));for(let k=E.M.length;k--;)if(!va(...E.M[k].m))bl.push('descend '+k+' st'+g.etage.st);if(!va(...dep))bl.push('départ');for(let i=0;i<20;i++)g.step(.03);o.push('bas st'+g.etage.st+' y'+g.solY.toFixed(2))}
+ return o.join(' | ')+' BLOQUÉ: '+(bl.join(' ; ')||'rien')}).catch(e=>e.message.slice(0,600)));process.exit()
