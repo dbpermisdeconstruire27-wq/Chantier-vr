@@ -311,3 +311,12 @@ Demandé par le joueur : 17 des 50 idées de `claude/50-points-physique-pose.md`
 - `rivesT`, `geoRive` : tuiles de rive à rabat, posées une par une, rien à couper. L'étape « Contrôle du toit » s'appelle « Tuiles de rive » ; l'ancien nom est converti dans les parties enregistrées (avant `LIV`).
 - Disqueuse sans fil : `meule13` (régime, son) ; deuxième main sur la poignée de côté (`deux12`, table `COT`).
 - Appuis de fenêtre : lit de mortier, pose, petits coups. Fenêtre de salle de bain ou de toilettes : un seul vantail (`mono`), verre dépoli (`M.depoli`).
+
+## Lot 18 : plafond au laser, cloisons, conduite (1er janvier 2027, 21 h 19 à 21 h 23)
+- Étape nouvelle « Suspentes et fourrures » (`plafond13`, `suspentes`) : chariot du laser à caler à 2,62 m, suspentes vissées une par une (2 vis), puis fourrures clipsées.
+- `rails()` : montants doublés aux ouvertures, rail en travers, petits montants. Portes de 2,04 m (`HPO`).
+- Bouton Y : court = plan, tenu = ce qui reste en bleu (`reste`). `taloche` refaite, dans la paume.
+- Conduite : manche gauche = volant seulement, gâchettes = avancer et reculer (`gaz13`). Clignotants enlevés.
+- `gpsE13` : écran de bord, choix du lieu au doigt, prochain virage. `retro8` : miroirs du camion, de la voiture, de la toupie (un miroir refait toutes les 5 images).
+- `moteur13` : son des moteurs ; `mot13` coupe la boucle `diesel` partagée, que la voiture de passage remettait à zéro.
+- `cab13` : cabines fermées. Sortie : poignée (`q.ph`, elle était mal placée) ou bouton B tenu 0,7 s.
