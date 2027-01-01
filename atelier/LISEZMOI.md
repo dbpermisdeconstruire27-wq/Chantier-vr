@@ -297,3 +297,11 @@ Demandé par le joueur : 17 des 50 idées de `claude/50-points-physique-pose.md`
 - **Manitou** : cabine creuse, poste de conduite, portière `manitou.PT9` (`C.pm`) ; `portes11.manit()` à l'écran. `engins.js` annonce « impossible de monter » pour le Manitou : l'essai n'attend pas que la portière s'ouvre.
 - **Terre** : `tas13` = tas en petites colonnes qui s'éboule à sa pente naturelle ; `terre.vol(tas, volume, point)`.
 - Essais : `lot15-*.js`.
+
+## Lot 16 : deux mains, échelle, outils (1er janvier 2027, 20 h 52 à 21 h 07)
+- `porte2` : la deuxième main est cherchée sur la pièce telle qu'on la voit (`ecart`), poignée ou gâchette (`saisit`, `lache2`). `appui13` s'arrête dès que les deux mains tiennent.
+- `pose13.vissee` : les grosses pièces de charpente ne pendent pas à leur première vis.
+- Outil près d'un mur : écart lissé, 12 cm au plus, nul près du point à travailler (fin de `bute.apres`).
+- Échelles : `ech.surE`, `enHaut13`, `pousse` ; plus de montée automatique au casque.
+- Axe du mandrin de la visseuse : x = 0, y = .0819, nez z = -.146. Tout accessoire part de là.
+- Portières : prise `ferme`. Échafaudage extérieur : montants côté maison arrêtés au plancher.
