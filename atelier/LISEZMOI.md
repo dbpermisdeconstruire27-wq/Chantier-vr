@@ -278,3 +278,15 @@ Demandé par le joueur : 17 des 50 idées de `claude/50-points-physique-pose.md`
 - **Béton** : `beton13` (angles plus lents, tas sous la pompe), `beton12` (étalement).
 - **Bout calé au sol** : `appui13` (casque seulement, pièces de plus de 1,40 m).
 - Essais : `lot13.js`, `lot13-casque.js`. Rien d'essayé dans un vrai casque.
+
+## Lot 14 : retours du 1er janvier 2027, 20 h à 20 h 25
+- **Déplacement** : `corps12.g`, le câble et la gaine sont exclus de `solide7` (`exclus()`), sinon le joueur bute sur ses propres jambes. Tout nouvel objet accroché au joueur doit y être ajouté. Plus de bruit de pas (`sonPas` enlevé).
+- `lien13` : liens des bottes coupés au cutter ; `c.fc` = liens coupés, `c.zs` = leur place.
+- `metre` : passé 1 m, dizaines en entier et un seul chiffre entre deux.
+- Eau : `deux13` (un tube à la fois, `t.dk` = décalage), `lieux13` et `colliers11` (colliers posés avant le tube), `collier11({ouvert})` puis `ferme(1)`.
+- Laine : un rouleau rangé est fondu sur la couche 31 (`layers.enable(31)` et `fonte.libre`). `place13` = dérouler où l'on veut, `utiles()` = longueurs qui servent encore.
+- `ruban13`, `lame13` : adhésif du kraft (accrocher, dérouler, couper de l'autre main, lisser). Dans `gestes` : `okM`, `suitM`, `auto`.
+- `bande13`, `contour13` : bande périphérique, nouvelle étape après le TMS.
+- `souffleuse13`, `annele13` : machine, gaine annelée. `mortier13` : la bétonnière ne tourne qu'aux étapes de mortier.
+- Boîtes de dérivation au-dessus du placo (`pB11`). Foret dans l'axe du mandrin (`tool.perfo`).
+- Essais : `lot14*.js`.
