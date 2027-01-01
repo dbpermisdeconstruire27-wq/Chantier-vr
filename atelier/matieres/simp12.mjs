@@ -1,0 +1,3 @@
+import {createRequire} from 'module';import fs from 'fs';const r=createRequire('/tmp/t/');const M=r('meshoptimizer').MeshoptSimplifier;await M.ready;
+const rd=f=>{const b=fs.readFileSync(f);return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)};const I=new Uint32Array(rd('/tmp/w/i.bin')),V=new Float32Array(rd('/tmp/w/v.bin'));const n=+process.argv[2];const o=I.length<=n?I:M.simplify(I,V,8,n,.04)[0];
+const m=new Map(),v=[],i2=[];for(const i of o){if(!m.has(i)){m.set(i,m.size);v.push(...V.subarray(i*8,i*8+8))}i2.push(m.get(i))}fs.writeFileSync('/tmp/w/v2.bin',Buffer.from(new Float32Array(v).buffer));fs.writeFileSync('/tmp/w/i2.bin',Buffer.from(new Uint32Array(i2).buffer));

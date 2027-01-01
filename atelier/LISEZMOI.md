@@ -254,3 +254,17 @@ Essais (avec `mk.py`) : `lot10-ch.js` (I=chantiers, PL=plan), `lot10-marche.js` 
 - `sable11` : tas, pelle, brouette, on verse. `terre.vol`, `JA.m3`, `CAP11` : le godet et le tas ont le volume creusé.
 - Ordre : tranchée, raccordements et compteur juste avant la mise sous tension.
 - Essais : `lot11-*.js`. Rien n'a été essayé dans un vrai casque.
+
+## Lot 12 : 46 points techniques (1er janvier 2027, soir)
+Sources lisibles dans `morceaux/lot12/` (à titre de mémoire : on modifie `chantier.html`).
+- **Image** (`a-image.js`, juste avant `const fx=`) : réglages partagés par toutes les matières dans `U12` (ajoutés par `UniformsUtils.clone`). `vol12` = lumière rebondie (volume 32 × 6 × 26, calculé dans un Worker par `lumi12`), `env12` = photo de la pièce (`reflet12`), `sol12` = eau, poussière et rayures (`etat12`), `det12` = grain. Effets par `fx()` : `GB` bois, `GC` béton, `GP` placo, `REL` relief, `VAR` sans répétition. Ombre : nette au pied, douce au loin.
+- **`box()`** arrondit ses arêtes quand `arr12` vaut 1 (outils, meubles).
+- **Physique** (`phy12`) : boîtes, contacts avec `solide7`, pile, rebond, frottement par matière (`MA12`). `phy12.ajoute(objet, matière, {libre:1})`. Poignée = prendre, touche G à l'écran. `coupe12` coupe un morceau libre n'importe où. Un objet de `phy12` est exclu de `solide7`.
+- **Grains** : `grain12`, `tas12`. **Marques** : `marque12` (effacées à l'étape suivante).
+- **Mains** : `lisse12` (tremblements), `deux12` (outil long à deux mains), `nues12` (mains nues), `doigts12`, `corps12`, `vib12` (vibrations : `buzz(force, matière)`).
+- **Sons** : `ou12` = lieu du prochain son, `son12.place`, `murs12(a,b)` = murs traversés, `salle` = écho calculé.
+- **Câbles et toiles** : `cable12` (table `T9`), `toile12`, `toiles12`. **Béton** : `beton12`.
+- `garde12` : une partie qui échoue trois fois s'arrête seule (`PAN12` liste les pannes).
+- Paquets : `pack3.bin` (outils scannés, `matieres/outils12.py`), `pack-casque.bin` (textures ASTC, demandé seulement par le casque, `matieres/astc12.py` : à refaire si une matière de `pack.bin` change). `pages.sh` donne à chaque paquet une version d'après son contenu.
+- Limites : changer de maison recharge encore la page ; les modèles (meubles) gardent leurs images JPEG ; rien d'essayé dans un vrai casque.
+- Essais : `lot12-tout.js`, `lot12-pile.js` ; `UA=1` = se présenter comme un Quest.
