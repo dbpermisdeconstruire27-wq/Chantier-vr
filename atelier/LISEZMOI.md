@@ -320,3 +320,25 @@ Demandé par le joueur : 17 des 50 idées de `claude/50-points-physique-pose.md`
 - `gpsE13` : écran de bord, choix du lieu au doigt, prochain virage. `retro8` : miroirs du camion, de la voiture, de la toupie (un miroir refait toutes les 5 images).
 - `moteur13` : son des moteurs ; `mot13` coupe la boucle `diesel` partagée, que la voiture de passage remettait à zéro.
 - `cab13` : cabines fermées. Sortie : poignée (`q.ph`, elle était mal placée) ou bouton B tenu 0,7 s.
+
+## Lot 19 : vraie charpente du garage (1er janvier 2027)
+- `CH14` : ferme en chêne décrite par profils (entrait, poinçon, arbalétriers, contrefiches, moises), tenons et mortaises compris. `fermeG` la remonte debout.
+- `tailler()` : bois brut en longueur du commerce, trait, scie circulaire (`circulaire`, geste `sciec`, on suit la ligne), tenon au ciseau, `mortaiseuse` (`mortm`), emboîtage au marteau, boulons des moises, chevilles (`BOITE14`, `glisse14`).
+- Étapes nouvelles : « Sablières du garage » (avant la ferme), « Monter le bois du garage » (au Manitou, `PAQ14`).
+- `pannes()` : échantignoles, pannes couchées dans la pente. `solivage()` : `debit14` + `banc14`, mesure, trait et coupe dehors sur du 6 m.
+
+## Lot 20 : toit (1er janvier 2027)
+- `truss` : arbalétriers coupés d'aplomb (`chev`), au nu du bandeau ; chevrons du garage pareil.
+- `volige()` : échelles de débord aux pignons, bandeau, voliges toutes de même longueur, livrées à plat, posées dans n'importe quel ordre, bouts coupés d'un trait (`sciec`).
+- `TT14` : haut du bandeau ; gouttière réglée dessus ; bande d'égout pliée, 2 cm dans la gouttière.
+
+## Lot 21 : toutes les étapes comparées au vrai chantier (1er janvier 2027, 21 h 43)
+Demande du joueur : vérifier toutes les étapes de toutes les maisons, surtout le placo, et faire comme en vrai. Le code porte le suffixe `19`.
+- **Ordre** (bloc « l'ordre d'un vrai chantier », après la création de `ST`, `place19(de, à, avant)`) : remblai après la dalle ; étage construit avant le carrelage et les peintures ; peinture avant ragréage et parquet ; tableau câblé après le tirage des gaines. Attention : `ST.findIndex(t)` suit toujours le nouvel ordre, ne jamais comparer à un numéro d'étape.
+- **`VRAI19[titre](L)`** : appelé par `place().init` juste après `list()`. Ajoute ou déplace des pièces et des gestes sans toucher à la fonction d'origine (cales d'enrobage, enduit noir, étais, aciers, décapant, mortier avant la pierre…).
+- **Placo** : `LIG19` (lignes d'ossature), `joints19(s)` (joints sur les montants, plaques de 1,20 m), `ZF19` (fourrures, 60 cm au plus), `plafond19` (joints décalés). `placo(1)` = plafond, doublages, première face ; laine ; `placo(2)` = deuxième face (`face2`). Étapes « Plafond et première face » et « Fermer les cloisons » (ancien nom converti). Une vis tous les 60 cm en hauteur (30 en vrai), trois rangs par plaque.
+- **Bandes** : enduit, bande, serrage ; plafond, angles, deuxième passe (`BPL19` = joints du plafond). `skin` ne peint plus de faux joints.
+- **Douche** : « Receveur de douche » avant la faïence, puis « Poser la douche » (colonne et paroi).
+- **Vis** : la place d'une vis effacée est réutilisée (`K.vis.lib`), sinon plus rien ne s'affichait après 1500.
+- Pas fait : 30 cm entre les vis, séchages (refusés par le joueur), coffrage en planches des rampants.
+- Essais : `lot19-etapes.js` (toutes les étapes, points valides), `lot19.js` (T=[["étape",nombre de gestes]]), `lot19-marche.js`. Rien d'essayé dans un vrai casque.
