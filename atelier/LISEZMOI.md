@@ -326,3 +326,8 @@ Demandé par le joueur : 17 des 50 idées de `claude/50-points-physique-pose.md`
 - `tailler()` : bois brut en longueur du commerce, trait, scie circulaire (`circulaire`, geste `sciec`, on suit la ligne), tenon au ciseau, `mortaiseuse` (`mortm`), emboîtage au marteau, boulons des moises, chevilles (`BOITE14`, `glisse14`).
 - Étapes nouvelles : « Sablières du garage » (avant la ferme), « Monter le bois du garage » (au Manitou, `PAQ14`).
 - `pannes()` : échantignoles, pannes couchées dans la pente. `solivage()` : `debit14` + `banc14`, mesure, trait et coupe dehors sur du 6 m.
+
+## Lot 20 : toit (1er janvier 2027)
+- `truss` : arbalétriers coupés d'aplomb (`chev`), au nu du bandeau ; chevrons du garage pareil.
+- `volige()` : échelles de débord aux pignons, bandeau, voliges toutes de même longueur, livrées à plat, posées dans n'importe quel ordre, bouts coupés d'un trait (`sciec`).
+- `TT14` : haut du bandeau ; gouttière réglée dessus ; bande d'égout pliée, 2 cm dans la gouttière.
