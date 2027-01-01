@@ -353,3 +353,14 @@ Demande du joueur : vérifier toutes les étapes de toutes les maisons, surtout 
 - **Vis** : la place d'une vis effacée est réutilisée (`K.vis.lib`), sinon plus rien ne s'affichait après 1500.
 - Pas fait : 30 cm entre les vis, séchages (refusés par le joueur), coffrage en planches des rampants.
 - Essais : `lot19-etapes.js` (toutes les étapes, points valides), `lot19.js` (T=[["étape",nombre de gestes]]), `lot19-marche.js`. Rien d'essayé dans un vrai casque.
+
+## Lot 24 : au peigne fin, maison par maison (1er janvier 2027, 22 h 56)
+Demande du joueur : corriger la liste annoncée, puis tout revoir dans le détail. Suffixe `24`.
+- **`regle24(titre, L)`** : appelé par `place().init` après `VRAI19`. `communes` = règles par nom de pièce (mortier avant la pièce, percer avant un gond ou une cheville, cales et aplomb des vitres, crochet avant l'ardoise, lames de parquet une par une) ; `P1[titre]` = ce qui est propre à une étape. Une erreur dans une règle est écrite dans la console et n'arrête pas le jeu.
+- Aides : `avant` (glisser des gestes), `rep` (une passe de plus sans nouvelle pièce), `fond` (creuser et couler une fondation), `volige24` (copie en bois ou en film sous une couverture), `unParUn` (rang en blocs), `lames24`, `sanit` (WC, lavabo, baignoire).
+- `tmp24(objet)` : objet provisoire (coffrage, cintre), retiré à l'étape suivante.
+- Étape nouvelle « WC et lavabo » (`sanitaires24`), avant la cuisine, quand l'eau de la rue est branchée. `meub24()` remplace `furn.length` (les sanitaires ne comptent pas comme meubles).
+- Ordre : génoise avant la volige, encadrements avant le mur en pierre, fenêtres de toit et lucarnes avant les tuiles.
+- Corrigé au passage : bande d'écran de toit manquante dans les maisons à forte pente (`nbE`), bois qui traversait les tuiles des lucarnes, sacs de sable posés sur le puits ou la fontaine (`place24`).
+- `MOTS24` : le pourquoi des gestes, ajouté aux consignes.
+- Essais : `lot24.js` (T=[["étape",gestes,[vue]]], photos à mi-parcours et à la fin), `lot24-position.js` (pièces et gestes mal placés).
