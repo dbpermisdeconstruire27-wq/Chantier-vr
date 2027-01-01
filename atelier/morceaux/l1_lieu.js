@@ -1,0 +1,9 @@
+/* ---------- relief autour de la ville : montagne à l'ouest, mer à l'est, rivière au milieu (coordonnées de ville) ---------- */
+const XO8=-456,XE8=z=>470+6*Math.sin(z*.013)+3*Math.sin(z*.041),ZR8=x=>221+4*Math.sin(x*.021)+2*Math.sin(x*.05+1),RP8=[[75,260],[-75,260],[225,520],[-225,520]];
+/* route de la corniche : [x, z, hauteur] */
+const CO8=(()=>{const P=[[-452,682,0],[-490,683,1],[-535,672,6],[-580,640,13],[-607,595,20],[-598,548,26],[-622,500,32],[-668,466,38],[-692,420,42],[-680,370,41],[-640,338,36],[-595,346,28],[-568,378,20],[-540,408,11],[-500,421,2.5],[-452,422,0]],L=[];for(let i=0;i<P.length-1;i++){const a=P[Math.max(0,i-1)],b=P[i],c=P[i+1],d=P[Math.min(P.length-1,i+2)];for(let k=0;k<16;k++){const t=k/16;L.push([0,1,2].map(j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t)))}}L.push(P[P.length-1]);for(const q of L)q[2]=Math.max(0,q[2]);return L})();
+const coP=(x,z)=>{let m=1e9,y=0,k=0;for(let i=0;i<CO8.length-1;i++){const a=CO8[i],b=CO8[i+1],dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz))),d=Math.hypot(x-a[0]-dx*t,z-a[1]-dz*t);if(d<m){m=d;y=a[2]+(b[2]-a[2])*t;k=i+t}}return[m,y,k]};
+const HV=(x,z)=>{if(x<XO8){const u=XO8-x,g=(z-420)/60,b=(sm7(0,230,u)*(64+26*n7(x*.16,z*.16))+sm7(20,90,u)*6*(1+n7(x*.5,z*.5)))*sm7(-88,0,z)*(1-sm7(735,808,z))*(1-.72*Math.exp(-g*g)*(1-sm7(222,300,u))),[d,y]=coP(x,z);return d<34?y+(b-y)*sm7(7,34,d):b}const e=XE8(z);if(x>e)return-2.6*sm7(0,17,x-e);return 0};
+
+/* ---------- la grande ville, au nord, au bout de la route nationale ---------- */
+const GV8={nom:'Grand-Mortier',x0:-201,z0:-1152,x1:351,z1:-600,p:92,nx:7,nz:7,rn:75};

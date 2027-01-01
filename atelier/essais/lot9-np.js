@@ -1,0 +1,8 @@
+p.setDefaultTimeout(280000);
+const T=async(n,f,a)=>{try{console.log(n,JSON.stringify(await p.evaluate(f,a)))}catch(e){console.log('KO',n,e.message.slice(0,900))}};
+await T('plan',()=>{const g=__g,o=g.ordi8;g.step(.03);g.caisse.B.sous=900000;o.acheter('terrain1');o.reprend({k:'terrain1',p:{}});return o.Z.length});await p.screenshot({path:'n_p0.png'});
+const C=await p.evaluate(()=>{const r=document.querySelector('#pc8 canvas').getBoundingClientRect();return[r.left,r.top,r.width/1280,r.height/800]});const clk=async(x,y)=>{await p.mouse.click(C[0]+x*C[2],C[1]+y*C[3]);await p.waitForTimeout(60)},drag=async(a,b,c,d)=>{await p.mouse.move(C[0]+a*C[2],C[1]+b*C[3]);await p.mouse.down();for(let i=1;i<=6;i++)await p.mouse.move(C[0]+(a+(c-a)*i/6)*C[2],C[1]+(b+(d-b)*i/6)*C[3]);await p.mouse.up();await p.waitForTimeout(80)};
+await T('xs',()=>[__g.ordi8.ed.xs,__g.ordi8.ed.xb]);const X=a=>528+a*38,Y=b=>492+b*38;await drag(X(3.05),Y(-2.8),X(2.5),Y(-2.8));await drag(X(4.6),Y(3.2),X(4.75),Y(3.2));await T('xs',()=>[__g.ordi8.ed.xs,__g.ordi8.ed.xb]);await p.screenshot({path:'n_p1.png'});
+await clk(627,153);await p.screenshot({path:'n_p2.png'});await drag(X(-5.4),Y(-2.9),X(-4.9),Y(-3.2));await clk(X(-3.5),Y(3.85));await drag(X(-6.35),Y(3.47),X(-5.9),Y(2.2));await T('meu',()=>__g.ordi8.ed.meu);await p.screenshot({path:'n_p3.png'});
+await clk(761,153);await clk(428-18.6*15.2,478-8*15.2*.93);await clk(428+12.6*15.2,478+6*15.2*.93);await clk(428+12.6*15.2,478+6*15.2*.93);await T('arb',()=>__g.ordi8.ed.arbs);await T('opts',()=>{const e=__g.ordi8.ed;e.aile=2;e.pisc=3;e.ter=1;__g.ordi8.dessine()});await p.screenshot({path:'n_p4.png'});
+await T('et',()=>{const e=__g.ordi8.ed;e.et=1;__g.ordi8.dessine()});await p.screenshot({path:'n_p5.png'});process.exit();

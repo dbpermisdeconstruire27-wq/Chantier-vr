@@ -1,0 +1,8 @@
+p.setDefaultTimeout(280000);
+const ec=async(n,hud)=>{await p.evaluate(()=>{const g=__g;g.R.shadowMap.needsUpdate=true;for(const q of['#hud','#tools','#mini','#big'])document.querySelector(q).style.display='none';g.step(.03);g.R.render(g.scene,g.cam)});await p.screenshot({path:'n_'+n+'.png'})};
+const T=async(n,f,a)=>{try{console.log(n,JSON.stringify(await p.evaluate(f,a)))}catch(e){console.log('KO',n,e.message.slice(0,700))}};
+await p.evaluate(()=>{const g=__g;window.S=(n,d=.05)=>{for(let i=0;i<n;i++)g.step(d)};window.al=(x,z,a=0)=>{g.ville.pose(x-g.OV[0],z-g.OV[1],a)};S(4)});
+for(const k of (process.env.K||'app1,app2,app3').split(',')){await T(k,k=>{const g=__g;g.caisse.B.sous=900000;g.ordi8.acheter(k);g.appt8.entre(k);S(5);return g.mini8.E.map(s=>s.t+':'+s.L.length)},k);for(let i=1;i<=20;i++){const r=await p.evaluate(()=>{const g=__g;if(!g.mini8.on)return 0;g.mini8.finEtape();S(3);return g.mini8.titre()});if(k=='app1'&&[8,15].includes(i)||i==20){for(const[j,q]of[[0,.0],[1,.5]])if(1){await p.evaluate(([j])=>{const g=__g,a=g.appt8.on,x=j?a.X-a.w/2+.7:a.X+a.w/2-.6,z=j?a.Z+a.d/2-.5:a.Z+a.d/2-.5;g.ville.pose(x,z,j?-.75:.75)},[j]);await ec(k+'_'+i+'_'+j)}}}await T('fin',()=>[__g.mini8.on,__g.appt8.on?.bain])}
+await T('s',()=>{const a=__g.appt8;a.sort();S(2)});
+for(const k of (process.env.G||'').split(',').filter(a=>a)){await T(k,k=>{const g=__g,b=g.jobs8.BT[k];al(b.p[0]+Math.sin(b.a)*9+2,b.p[1]+Math.cos(b.a)*9,b.a);S(2);g.jobs8.bat(k);S(2);return g.mini8.E.map(s=>s.t+':'+s.L.length)},k);for(let i=1;i<=10;i++){await p.evaluate(()=>{if(__g.mini8.on){__g.mini8.finEtape();S(2)}});if(k=='garage'&&[1,5,7].includes(i)||i==10)await ec('B_'+k+i)}}
+process.exit();

@@ -1,0 +1,4 @@
+p.setDefaultTimeout(280000);
+await p.evaluate(()=>{const g=__g;g.begin(false);g.jump(g.ST.length-1);g.ramene?.();for(let i=0;i<4;i++)g.step(.03);for(const q of['#hud','#tools','#mini','#big'])document.querySelector(q).style.display='none'});
+const H=process.env.MA;const V=JSON.parse(process.env.V2||'null')||[[-3,3,21,-1,2,0],[-14,4,17,-4,2,0],[13,4,15,2,2,0],[16,5,1,4,2,0],[13,4,-15,1,2,-2],[-1,4,-19,-1,1.5,-4],[-17,4,-13,-5,1.5,-3],[-20,5,2,-9,2,0]];
+let i=0;for(const[a,b,c,d,e,f]of V){await p.evaluate(([a,b,c,d,e,f])=>{const g=__g;g.setV(a,c,Math.atan2(a-d,c-f),0);for(let k=0;k<3;k++)g.step(.03);const C=g.cam.clone();C.fov=62;C.aspect=1000/620;C.updateProjectionMatrix();C.position.set(a,b,c);C.lookAt(d,e,f);C.updateMatrixWorld(true);g.cote.visible=false;g.R.shadowMap.needsUpdate=true;g.R.render(g.scene,C)},[a,b,c,d,e,f]);await p.screenshot({path:'n_'+H+i+++'.png'})}process.exit();

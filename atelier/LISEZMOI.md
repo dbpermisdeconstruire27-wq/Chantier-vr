@@ -209,3 +209,20 @@ Demandes du joueur, à la voix : vrai menu, mode histoire avec l'avancement de c
 - **Plans libres** : `PERSO8` (choix gardés), `persoPlan` (choix vers `plan8`), `ouv8` (fenêtres), `ORD8` (ordre des pièces), `FAB8` du joueur dans `t_fab`. Les vieilles maisons commencent à « Dresser la charpente ».
 - **Fosse** : `SF7`, `XE7`, `ZE7` ; bord du trou à 5,20 m du mur arrière, quatre tranchées de 4 m.
 - Essais : `ville-vues.js` (V=vues), `ville-tournee.js`, `ville-casque.js`, `bureau.js`, `plans-perso.sh` (six plans, toutes les étapes). Les anciens essais qui partent du chantier doivent faire `setV(0,14,0,0)` après `begin`.
+
+## Grande mise à jour : ville vivante, entreprise, grande ville, villas (1er janvier 2027, soir)
+
+Dans `chantier.html`, modules ajoutés juste avant l'ordinateur du bureau (sources lisibles dans `atelier/morceaux/`, à titre de mémoire : on modifie `chantier.html` directement) :
+
+- `mini8` : moteur des petits chantiers. Une mission = étapes `{t,x,g:'frappe|frotte|pose|visse',outil,L,pile,cap,ord,init,apres}`. Avancement dans `chantier-missions`. `cases8` : mur ou sol en carreaux qui changent de couleur.
+- `appt8` : 3 appartements à Grand-Mortier. `jobs8` : petits travaux et 4 bâtiments. `depot8` : hangar en 4 niveaux. `equipe8` : embauche, engins, salaires, personnages. `villa8` : 2 villas (données dans `VI`, étapes communes, sol et murs par étage).
+- `eco8` : outils pro, prêt, loyers, permis (3 h de jeu), prix de vente. `salles8` : mairie et magasins. `fret8` : essence, vrac, livraisons. `vie8` : voitures, feux, piétons, chiens, train. `veh8` : voiture, vélo, toupie. `gps8`, `radio8`, `retro8`, `clign8`, `guide8`.
+- `demo8` : démolition des vieilles maisons avant la charpente. `visite8` : visite du plan avant de construire (rien n'est enregistré). `relance8` : recommence la page sur place, la séance du casque reste ouverte ; si ça échoue, rechargement normal.
+- Plans libres : `et` (étage = structure du chalet), `aile` (véranda, grange, tour), `pisc` 0 à 3, `ter`, `arbs`, `meu` (meubles déplacés).
+- `dit9` : messages affichés devant les yeux au casque.
+
+Corrigé : gouttière du garage en retrait (chalet, longère, provençale, normande), toit et fenêtres de la tour, planches de coffrage retirées, crochets de gouttière tous les 50 cm, bâtiments à moitié cachés au loin.
+
+Limites connues : épandage raccourci (écrit dans le jeu) ; étage des plans libres = plan fixe du chalet ; le changement de chantier sans quitter la VR n'a jamais été essayé dans un vrai casque.
+
+Essais : `essais/lot9-*.js` (à assembler avec `mk.py`).

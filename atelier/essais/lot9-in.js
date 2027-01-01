@@ -1,0 +1,3 @@
+p.setDefaultTimeout(280000);
+await p.evaluate(()=>{const g=__g;g.begin(false);g.jump(g.ST.length-1);for(let i=0;i<4;i++)g.step(.03);for(const q of['#hud','#tools','#mini','#big'])document.querySelector(q).style.display='none'});
+const H=process.env.MA;let i=0;for(const[x,z,a]of[[-1.2,-4,2.2],[-6.4,4,-.8],[.2,3.4,.3],[4.3,-1.2,-.4],[6.4,-4.2,2.5],[2.8,3.9,-.9],[-8,3,2],[-1.2,1.5,1.5]]){await p.evaluate(([x,z,a])=>{const g=__g;g.setV(x,z,a,-.08);for(let k=0;k<14;k++)g.step(.03);g.cote.visible=false;g.R.shadowMap.needsUpdate=true;g.R.render(g.scene,g.cam)},[x,z,a]);await p.screenshot({path:'n_i'+H+i+++'.png'})}process.exit();
