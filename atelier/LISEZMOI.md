@@ -305,3 +305,9 @@ Demandé par le joueur : 17 des 50 idées de `claude/50-points-physique-pose.md`
 - Échelles : `ech.surE`, `enHaut13`, `pousse` ; plus de montée automatique au casque.
 - Axe du mandrin de la visseuse : x = 0, y = .0819, nez z = -.146. Tout accessoire part de là.
 - Portières : prise `ferme`. Échafaudage extérieur : montants côté maison arrêtés au plancher.
+
+## Lot 17 : tuiles, disqueuse, fenêtres (1er janvier 2027, 21 h 10 à 21 h 14)
+- Palettes : `palTu().reste(q)` dessine exactement les tuiles qui restent.
+- `rivesT`, `geoRive` : tuiles de rive à rabat, posées une par une, rien à couper. L'étape « Contrôle du toit » s'appelle « Tuiles de rive » ; l'ancien nom est converti dans les parties enregistrées (avant `LIV`).
+- Disqueuse sans fil : `meule13` (régime, son) ; deuxième main sur la poignée de côté (`deux12`, table `COT`).
+- Appuis de fenêtre : lit de mortier, pose, petits coups. Fenêtre de salle de bain ou de toilettes : un seul vantail (`mono`), verre dépoli (`M.depoli`).
