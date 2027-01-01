@@ -320,3 +320,9 @@ Demandé par le joueur : 17 des 50 idées de `claude/50-points-physique-pose.md`
 - `gpsE13` : écran de bord, choix du lieu au doigt, prochain virage. `retro8` : miroirs du camion, de la voiture, de la toupie (un miroir refait toutes les 5 images).
 - `moteur13` : son des moteurs ; `mot13` coupe la boucle `diesel` partagée, que la voiture de passage remettait à zéro.
 - `cab13` : cabines fermées. Sortie : poignée (`q.ph`, elle était mal placée) ou bouton B tenu 0,7 s.
+
+## Lot 19 : vraie charpente du garage (1er janvier 2027)
+- `CH14` : ferme en chêne décrite par profils (entrait, poinçon, arbalétriers, contrefiches, moises), tenons et mortaises compris. `fermeG` la remonte debout.
+- `tailler()` : bois brut en longueur du commerce, trait, scie circulaire (`circulaire`, geste `sciec`, on suit la ligne), tenon au ciseau, `mortaiseuse` (`mortm`), emboîtage au marteau, boulons des moises, chevilles (`BOITE14`, `glisse14`).
+- Étapes nouvelles : « Sablières du garage » (avant la ferme), « Monter le bois du garage » (au Manitou, `PAQ14`).
+- `pannes()` : échantignoles, pannes couchées dans la pente. `solivage()` : `debit14` + `banc14`, mesure, trait et coupe dehors sur du 6 m.
