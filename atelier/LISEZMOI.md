@@ -268,3 +268,13 @@ Sources lisibles dans `morceaux/lot12/` (à titre de mémoire : on modifie `chan
 - Paquets : `pack3.bin` (outils scannés, `matieres/outils12.py`), `pack-casque.bin` (textures ASTC, demandé seulement par le casque, `matieres/astc12.py` : à refaire si une matière de `pack.bin` change). `pages.sh` donne à chaque paquet une version d'après son contenu.
 - Limites : changer de maison recharge encore la page ; les modèles (meubles) gardent leurs images JPEG ; rien d'essayé dans un vrai casque.
 - Essais : `lot12-tout.js`, `lot12-pile.js` ; `UA=1` = se présenter comme un Quest.
+
+## Lot 13 : physique de la pose (1er janvier 2027, nuit)
+Demandé par le joueur : 17 des 50 idées de `claude/50-points-physique-pose.md` (5, 6, 10, 12, 13, 15, 16, 23, 24, 25, 28, 31 à 36). Source : `morceaux/lot13/pose.js` (à titre de mémoire).
+- **Agglos** (dans `murs`) : `q.dy` hauteur en trop, `q.dx` écart au cordeau, `q.tl` inclinaison, `q.er`/`q.et` erreur laissée au rang du dessus. `tape(i,point)` = un coup à cet endroit ; joint sous 6,6 mm : remettre du mortier. Au casque, un vrai coup de truelle compte (vitesse), sans gâchette.
+- **Pièces** (`pose13`, appelé par `place`) : `prepare` ajoute la phase « glisser » (`glisse13`) selon le nom de la pièce ; `vissee` = la pièce pend à sa première vis et se plaque ; `bloque` empêche de visser tant qu'elle pend ; `recale13` = petits coups quand l'aplomb a bougé au serrage.
+- **Carreaux** : `co13` quantité de colle, `carreau()` glisse et s'enfonce, carreau creux ou trop bas relevé par le client. `strie13` = sillons du peigne.
+- **Enduit, silicone, peinture** : `geste()` (angle et pression du couteau), `silic` (cordon selon la vitesse), `coule13` (coulures, rattrapées en repassant). `usure.ch` monte maintenant jusqu'à 1,3 (rouleau trop chargé).
+- **Béton** : `beton13` (angles plus lents, tas sous la pompe), `beton12` (étalement).
+- **Bout calé au sol** : `appui13` (casque seulement, pièces de plus de 1,40 m).
+- Essais : `lot13.js`, `lot13-casque.js`. Rien d'essayé dans un vrai casque.
