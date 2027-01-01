@@ -331,3 +331,9 @@ Demandé par le joueur : 17 des 50 idées de `claude/50-points-physique-pose.md`
 - `truss` : arbalétriers coupés d'aplomb (`chev`), au nu du bandeau ; chevrons du garage pareil.
 - `volige()` : échelles de débord aux pignons, bandeau, voliges toutes de même longueur, livrées à plat, posées dans n'importe quel ordre, bouts coupés d'un trait (`sciec`).
 - `TT14` : haut du bandeau ; gouttière réglée dessus ; bande d'égout pliée, 2 cm dans la gouttière.
+
+## Lot 21 : maçonnerie et façade (1er janvier 2027)
+- Volets roulants : `VR14` dit quelles ouvertures en ont un. `demiL14` : demi-linteau creux, aligné dehors, 20 cm d'appui. `menuis` : bloc-baie (fenêtre, coulisses et volet enroulé livrés ensemble). `volets()` : tablier et interrupteur seulement.
+- Cours anglaises : membrane ouverte au cutter devant le trou, grille devant la membrane, terre ouverte dans le shader du sol (`couU`).
+- Bande d'enduit du soubassement : collée au mur, angles fermés.
+- `proj14` : machine à projeter avec trémie et sacs ; `relie14` : tuyaux reliés à la toupie (`vient(1)` = sans flèche) et à la machine, qui font le tour de la maison.
