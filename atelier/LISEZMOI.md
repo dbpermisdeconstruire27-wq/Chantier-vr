@@ -290,3 +290,10 @@ Demandé par le joueur : 17 des 50 idées de `claude/50-points-physique-pose.md`
 - `souffleuse13`, `annele13` : machine, gaine annelée. `mortier13` : la bétonnière ne tourne qu'aux étapes de mortier.
 - Boîtes de dérivation au-dessus du placo (`pB11`). Foret dans l'axe du mandrin (`tool.perfo`).
 - Essais : `lot14*.js`.
+
+## Lot 15 : engins et terre (1er janvier 2027, 20 h 39 à 20 h 46)
+- **Conduite** : `gaz13()` = gâchette droite avancer, gauche reculer (dosées) ; `boutonA()` fait ce que faisait la gâchette au volant. `c.g13` : la main qui vient de tourner la clé doit relâcher avant que l'engin avance.
+- **Clé** (`portes11`) : `surface13` cherche une vraie surface du tableau de bord pour y fixer le barillet ; `B9` = supports réglés à la main (pelleteuse, camion, chariot). Contact à .45 rad, démarreur à .95 rad tenu .85 s. Sons : `lance13`, `prend13`, `coupe13`.
+- **Manitou** : cabine creuse, poste de conduite, portière `manitou.PT9` (`C.pm`) ; `portes11.manit()` à l'écran. `engins.js` annonce « impossible de monter » pour le Manitou : l'essai n'attend pas que la portière s'ouvre.
+- **Terre** : `tas13` = tas en petites colonnes qui s'éboule à sa pente naturelle ; `terre.vol(tas, volume, point)`.
+- Essais : `lot15-*.js`.
