@@ -1,0 +1,10 @@
+p.setDefaultTimeout(280000);
+const T=async(n,f,a)=>{try{console.log(n,JSON.stringify(await p.evaluate(f,a)))}catch(e){console.log('KO',n,e.message.slice(0,900))}};
+await p.evaluate(()=>{const g=__g;window.S=(n,d=.05)=>{for(let i=0;i<n;i++)g.step(d)};S(4);g.HJ.h=12;document.querySelector('#mini').style.display='none';g.ville.pose(-1,24,0);S(4)});
+const ec=async n=>{await p.evaluate(()=>{const g=__g;g.R.shadowMap.needsUpdate=true;g.R.render(g.scene,g.cam)});await p.screenshot({path:'g_'+n+'.png'})};
+await T('cles',()=>Object.keys(__g).filter(k=>/pelleteuse|terre|JA|mobiles|benne|pelleM|niv|F$/.test(k)));
+await T('godet',()=>{const g=__g,P=g.pelleteuse,R=[];const i=g.ST.findIndex(s=>s.t=='Creuser la tranchée des réseaux');g.jump(i);S(4);const s=g.ST[i];P.g.position.set(3.5,0,16);P.E.cap=0;P.E.th=0;P.bouge();P.monte();S(3);const vT=()=>g.terre.L.reduce((a,o)=>a+3.18*o.scale.x*o.scale.y*o.scale.z,0);const Z3=g.JA.Z.find(z=>z[5]==3),V3=(Z3[1]-Z3[0])*(Z3[3]-Z3[2])*Z3[4];const v0=g.JA.m3,t0=vT();
+ const fait=(c,n)=>{for(let i=0;i<n;i++){P.conduit({tour:0,bal:0,fle:0,god:0,av:0,tr:0,...c},.04)}};
+ for(let c=0;c<3;c++){fait({fle:-1},60);let k=0;while(P.E.plein<1&&k++<160){P.conduit({tour:0,bal:k%3?-.6:0,fle:k%3?0:-.5,god:.35,av:0,tr:0},.04)}const net=()=>+(g.JA.fait(3)*V3).toFixed(3);R.push(['plein',+P.E.plein.toFixed(2),net()]);fait({god:1},25);R.push([+P.E.plein.toFixed(2)]);fait({fle:1},50);R.push([+P.E.plein.toFixed(2)]);fait({tour:1},50);R.push([+P.E.plein.toFixed(2),net()]);fait({god:-1},70);fait({tour:-1},50);fait({bal:1},20);R.push(['tas',+(vT()-t0).toFixed(3),+P.E.plein.toFixed(2),net()])}return R});
+await p.evaluate(()=>{const g=__g;g.pelleteuse.descend();const o=g.terre.L[g.terre.L.length-1];const q=o?o.position:g.v(3,0,18);g.setV(q.x+3,q.z+3,.78,-.35);S(3)});await ec('tas');
+process.exit();

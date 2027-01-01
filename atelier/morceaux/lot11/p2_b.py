@@ -1,0 +1,52 @@
+# ---- chez le client
+r("const neuf10=dt=>{",L('y2_lieu.js')+"const neuf10=dt=>{lieu11.pas(dt);")
+r("[-315,568],","")
+r("const o={J,T8,BT,neuf,","const o={J,T8,BT,neuf,lance,NOMS,")
+r("r:7,t:'Commencer : '","r:12,t:'Commencer : '")
+r("J.off=J.off.filter(","if(J.cours&&!pl.some(q=>q[0]==J.cours.p[0]&&q[1]==J.cours.p[1]))J.cours.p=[...pl[0]];J.off=J.off.filter(")
+r("warn('Arrivé : '+nom);","warn(nom.startsWith('Petit travail')?'Arrivé : le client t\\'attend devant chez lui':'Arrivé : '+nom);")
+# ---- ceinture : clous, vis et mètre à gauche, outils à droite (en miroir pour un gaucher)
+r("[['clou',-.215,-.075,.95,'CLOUS'],['vis',-.085,-.165,.28,'VIS'],['metre',.19,-.1,-.8,'MÈTRE']]","[['clou',-.235,-.005,1.5,'CLOUS'],['vis',-.19,-.125,.85,'VIS'],['metre',-.06,-.17,.25,'MÈTRE']]")
+r("[[-.262,.03,1.5],[.262,.0,-1.5],[-.2,.14,2.4],[.2,.14,-2.4]]","[[.262,.02,-1.5],[.205,-.11,-.95],[.215,.135,-2.3],[.1,-.165,-.35]]")
+r("g.traverse(m=>m.castShadow=false);let type=null,n=0,c0=null,cap=0,pr=null;","g.traverse(m=>m.castShadow=false);let type=null,n=0,c0=null,cap=0,pr=null,cot=0;const cote11=()=>{const s=REG10.ga?-1:1;if(s==cot)return;if(cot||s<0)for(const q of[...po.map(z=>z.q),...pa]){q.position.x*=-1;q.rotation.y*=-1}cot=s};")
+r("g.visible=xr&&!engin()&&!fin;pr=null;","cote11();g.visible=xr&&!engin()&&!fin;pr=null;")
+# ---- escabeau et échelle : plus faciles à prendre, l'échelle se déplie
+r(" haut(x,z){const q=this.esc;if(!q||this.main==q||this.skip)return 0;const a=q.g.rotation.y,"," haut(x,z){if(this.skip)return 0;return Math.max(this.haut1(this.esc,x,z),this.haut1(this.ech,x,z))},haut1(q,x,z){if(!q||this.main==q)return 0;const a=q.g.rotation.y,")
+r("v=dx*Math.sin(a)+dz*Math.cos(a);if(Math.abs(u)>.25","v=dx*Math.sin(a)+dz*Math.cos(a);if(q.marche)return q.marche(u,v);if(Math.abs(u)>.25")
+r("/* escabeau alu : quatre marches",L('y3_echelle.js').split('/* apporter')[0]+"/* escabeau alu : quatre marches")
+r("const portes11=","/* apporter"+L('y3_echelle.js').split('/* apporter')[1]+"const portes11=")
+r("for(const p of q.pts){const d=q.g.localToWorld(V(...p)).distanceTo(h);if(d<m){m=d;b=q}}}else b=this.cib;","for(const p of q.pts){const d=q.g.localToWorld(V(...p)).distanceTo(h);if(d<m){m=d;b=q}}if(!b)b=this.large(h)}else b=this.cib;")
+r(" pose(){const q=this.main;if(!q)return;const p=q.g.position;"," /* gros objet : la main le prend n'importe où */large(h,k=.2){let b=null,m=k;for(const q of this.L){if(!q.large)continue;const o=q.g;o.updateMatrixWorld(true);if(!q.bb){const i=o.matrixWorld.clone().invert(),B=new T.Box3(),t=new T.Box3();o.traverse(c=>{if(!c.isMesh)return;c.geometry.boundingBox||c.geometry.computeBoundingBox();t.copy(c.geometry.boundingBox).applyMatrix4(c.matrixWorld.clone().premultiply(i));B.union(t)});q.bb=B}const d=q.bb.distanceToPoint(o.worldToLocal(h.clone()));if(d<m){m=d;b=q}}return b},tir:null,\n gache(c){const h=c.localToWorld(V(0,0,-.05));if(this.main){if(!this.main.large||this.main.c!=c)return false;this.pose();return true}if(livraison.main?.length||outils.main&&c==hand||sacoche.type&&c==sacoche.c)return false;const q=this.large(h,.12);if(!q)return false;if(q==this.ech){this.tir={c,y:h.y};buzz(.6);return true}return this.prend(c)},\n pose(){const q=this.main;if(!q)return;const p=q.g.position;")
+r("  this.bv=Math.max(0,this.bv-dt);if(xr&&!this.bv)","  this.ech?.anime(dt);if(this.tir){const c=this.tir.c,y=c.src?c.localToWorld(V(0,0,-.05)).y-this.tir.y:0,q=this.ech;if(!c.src)this.tir=null;else{hint=1;cote.set(q.va?'Appuie vers le bas pour la plier':'Tire vers le haut pour la déplier','#5fdcf5f0','#0b1a22');cote.position.copy(c.getWorldPosition(V(0,0,0))).add(V(0,.16,0));cote.visible=true;if(!q.va&&y>.2){q.va=1;this.tir=null}else if(q.va&&y<-.18){q.va=0;this.tir=null}}}if(xr&&!this.main&&!this.tir&&!engin()&&!livraison.main?.length)for(const c of cs)if(c.src&&!hint){const q=this.large(c.localToWorld(V(0,0,-.05)),.16);if(q){hint=1;cote.set(q==this.ech?'Poignée : porter · gâchette : '+(q.va?'plier':'déplier'):'Poignée : prendre '+q.name,'#5fdcf5f0','#0b1a22');cote.position.copy(q.g.position).add(V(0,(q.h||1)+.15,0));cote.visible=true;break}}\n  this.bv=Math.max(0,this.bv-dt);if(xr&&!this.bv)")
+r("if(sacoche.action(c)||vie.doigtClic(c))return;","if(sacoche.action(c)||vie.doigtClic(c)||!engin()&&!wheel.visible&&mobiles.gache(c))return;")
+r("selectend',()=>{portes11.lache(c);","selectend',()=>{portes11.lache(c);if(mobiles.tir?.c==c)mobiles.tir=null;")
+r("cote.set('G : prendre '+this.cib.name,","if(this.cib==this.ech)this.bt=2;cote.set('G : prendre '+this.cib.name+(this.bt==2?' · clic : '+(this.ech.va?'plier':'déplier'):''),")
+r(" clic(){if(!this.bt)return false;this.marche();return true},"," clic(){if(!this.bt)return false;if(this.bt==2){this.ech.va=this.ech.va?0:1;return true}this.marche();return true},")
+r("return F+(enM(x,z,-.24)?solF():0)+mobiles.haut(x,z);","return F+(enM(x,z,-.24)?solF():0);")
+r("const solEn=(x,z)=>{","const solEn=(x,z)=>solEn0(x,z)+mobiles.haut(x,z),solEn0=(x,z)=>{")
+r("['Balai',()=>R.xr","[\"Apporter l'escabeau ici\",()=>apporte11(mobiles.esc)],[\"Apporter l'échelle ici\",()=>apporte11(mobiles.ech)],['Balai',()=>R.xr")
+r("{t:'Caisson de VMC',x:\"\"+(MA?","{t:'Caisson de VMC',x:\"C'est haut : l'échelle pliante est à côté. Déplie-la sous le caisson en la tirant vers le haut, et monte. \"+(MA?")
+r("...place({list:()=>[{o:(()=>{const g=G();rb(.45,.3,.45,.03,M.white,VX,VY,VZ,g);","...place({start(){if(!saute&&playing)mobiles.ech.vers(VX+.75,solEn0(VX+.75,VZ+1.5),VZ+1.5,0)},list:()=>[{o:(()=>{const g=G();rb(.45,.3,.45,.03,M.white,VX,VY,VZ,g);")
+# ---- laine : jamais devant la zone de travail
+r("o.position.set(-6.6+(i%5)*.6,F+.6,4.1-(i/5|0)*.6);","o.position.set(...(rang11??=rangL11())[i]);")
+r("const rlx=[],","let rang11=null;const rangL11=()=>{/* quatre rouleaux au milieu de chaque chambre, le reste au fond du séjour : les murs et les passages restent libres */const o=[],q=PIECES,y=F+.6;for(const k in q){if(k=='sej'||o.length>=12)continue;const[a,c,d,e]=q[k];if(Math.min(c-a,e-d)<2.45||(c-a)*(e-d)<7)continue;const x=(a+c)/2,z=(d+e)/2;for(const u of[-.285,.285])for(const v of[-.285,.285])o.push([x+u,y,z+v])}for(let j=0;o.length<20;j++)for(let i=0;i<4&&o.length<20;i++)o.push([-4.7+i*.57,y,-2.75+j*.57]);return o},rlx=[],")
+# ---- compteur et raccordements en dernier
+i=s.index("{t:'Creuser la tranchée des réseaux'");j=s.index("{t:'Caisson de VMC'",i);B3=s[i:j]
+s=s[:i]+"""{t:'Attentes des réseaux',x:"Avant de fermer les murs, on prépare le passage. Perce le mur à la scie cloche, puis fais monter le fourreau rouge de l'électricité et le tuyau bleu avec son robinet d'arrêt. On les raccordera à la rue tout à la fin.",...place({depot:[-1,0,2.4],list:()=>reseaux().filter(t=>RES11.test(t.name))})},
+"""+s[j:]
+k=s.index("{t:'Mise sous tension'");s=s[:k]+B3+s[k:]
+r("list:()=>reseaux()})},","list:()=>[...reseaux().filter(t=>!RES11.test(t.name)),Object.assign(tableauE(1).find(t=>/^Compteur/.test(t.name)),{lv:7})]})},")
+r("const reseaux=()=>{","const RES11=/^(Percer le mur|Montée électrique|Arrivée d'eau)/;const reseaux=()=>{")
+r("list:()=>tableauE()})","list:()=>tableauE().filter(t=>!/^Compteur/.test(t.name))})")
+r("Pose le coffret et le compteur. Clipse ensuite","Visse le coffret. Le compteur viendra tout à la fin, avec le courant. Clipse")
+r("Fais-les monter dans la maison, branche-les au coffret et au compteur d'eau du trottoir. Recouvre de sable et déroule les grillages de couleur.","Raccorde-les aux attentes de la maison, puis au coffret et au compteur d'eau du trottoir. Recouvre de sable, déroule les grillages. Le compteur électrique se pose en tout dernier.")
+# ---- recommencer à zéro
+r("['Tout recommencer à zéro',()=>page([['Oui, tout effacer',()=>relance()],['Non, je garde',()=>page(MENU,'Menu')]],'Sûr ?')],","")
+r("const MENU=[['Reprendre',()=>{}],","const zero11=()=>page([['Cette maison seulement',()=>page([['Oui, recommencer '+(LX?.titre||'la maison familiale'),()=>relance()],['Non, je garde',()=>page(MENU,'Menu')]],'Sûr ?')],['Toute la partie : maisons, argent, ville',()=>page([['Oui, tout effacer',()=>copie8.zero()],['Non, je garde',()=>page(MENU,'Menu')]],'Sûr ?')],['Annuler',()=>page(MENU,'Menu')]],'Recommencer à zéro');const MENU=[['Reprendre',()=>{}],['Recommencer à zéro',()=>zero11()],")
+r("'Étapes, matériaux, engins'","'Étapes, engins, recommencer à zéro'")
+r("fichier(){const p=paquet(),a=","/* repartir de rien : une copie est gardée, les réglages restent */async zero(){try{await tx('readwrite',s=>s.put({...paquet(),n:'Avant la remise à zéro'}))}catch{}blo=1;for(const k of Object.keys(CL()))if(!/reglages|chantier-(q4|leger4|mesures|sacoche|fps)$/.test(k))LSO.r.call(localStorage,k);try{sessionStorage.clear()}catch{}Storage.prototype.setItem=()=>{};if(playing)relance8();else location.reload()},fichier(){const p=paquet(),a=")
+r("Chacune garde son avancement.</p>\n<div class=\"mz\" role=\"group\"","Chacune garde son avancement.</p>\n<div class=\"mz\" role=\"group\"")
+r("<div class=\"r\"><button data-p=\"2\">Retour</button></div></section>\n<section id=\"p4\"","<div class=\"r\"><button data-p=\"2\">Retour</button><button id=\"zeroH\">Tout recommencer à zéro</button></div></section>\n<section id=\"p4\"")
+r("let zT;$('#zero').onclick=","let zT,zH;$('#zeroH').onclick=e=>{const b=e.target;if(!b.classList.contains('sur')){b.classList.add('sur');b.textContent='Sûr ? Appuie encore : maisons, argent, ville, tout repart de zéro';clearTimeout(zH);zH=setTimeout(()=>{b.classList.remove('sur');b.textContent='Tout recommencer à zéro'},12000);return}copie8.zero()};$('#zero').onclick=")
+r("#zero.sur{","#zero.sur,#zeroH.sur{")
+r("window.__g={portes11,","window.__g={portes11,lieu11,mobiles,zero11,")

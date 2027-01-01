@@ -242,3 +242,15 @@ Demandés par le joueur (« Fais tout ça »). Sources à titre de mémoire dans
 Limites : les maisons au plan libre ont 27 à 44 étapes plus courtes que les 170 des autres ; les anciens terrains gardent leur largeur de 14,70 m ; l'épandage des maisons du mode histoire reste raccourci, le complet est chez Mme Kaya ; dans l'immeuble, seul le rez-de-chaussée se finit à la main ; rien n'a été essayé dans un vrai casque.
 
 Essais (avec `mk.py`) : `lot10-ch.js` (I=chantiers, PL=plan), `lot10-marche.js` (pièces à pied), `lot10-port.js` (pièces à portée), `lot10-vue.js`, `lot10-div.js`, `lot10-vr.js`, `lot10-ru.js` (RUI=1), `lot10-rep.js` (reprise et fichier), `lot10-pf.js` (dessins par image).
+
+## Lot 11 : retours du 1er janvier, 16 h 56 à 17 h 48
+
+- Regard inversé au changement de lieu : l'ancienne boucle d'image du casque est arrêtée (`s.i11` dans `dansXR`, `relance8`).
+- `portes11` : clé, portière, contact, sortie à la main ; `hy11` garde le joueur face au volant.
+- `lieu11` : maison, cônes, panneau et client pour chaque petit travail. `zero11` et `copie8.zero()` : repartir de zéro.
+- `mobiles.ech` : échelle pliante ; `mobiles.large` et `gache` : prise facile. Ceinture : outils à droite, vis et clous à gauche.
+- `corde11`, `couronne11`, `suivi` : tubes souples tirés à la main, dérivations (`derive11`, `te11`).
+- `tourne11`, `vis11`, `colliers11`, `trouV11`, `coup11` : poignet, clé, perçage, cheville à frapper, collier, vis.
+- `sable11` : tas, pelle, brouette, on verse. `terre.vol`, `JA.m3`, `CAP11` : le godet et le tas ont le volume creusé.
+- Ordre : tranchée, raccordements et compteur juste avant la mise sous tension.
+- Essais : `lot11-*.js`. Rien n'a été essayé dans un vrai casque.
