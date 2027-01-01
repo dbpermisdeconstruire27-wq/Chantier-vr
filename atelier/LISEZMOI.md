@@ -332,7 +332,18 @@ Demandé par le joueur : 17 des 50 idées de `claude/50-points-physique-pose.md`
 - `volige()` : échelles de débord aux pignons, bandeau, voliges toutes de même longueur, livrées à plat, posées dans n'importe quel ordre, bouts coupés d'un trait (`sciec`).
 - `TT14` : haut du bandeau ; gouttière réglée dessus ; bande d'égout pliée, 2 cm dans la gouttière.
 
-## Lot 21 : toutes les étapes comparées au vrai chantier (1er janvier 2027, 21 h 43)
+## Lot 21 : maçonnerie et façade (1er janvier 2027)
+- Volets roulants : `VR14` dit quelles ouvertures en ont un. `demiL14` : demi-linteau creux, aligné dehors, 20 cm d'appui. `menuis` : bloc-baie (fenêtre, coulisses et volet enroulé livrés ensemble). `volets()` : tablier et interrupteur seulement.
+- Cours anglaises : membrane ouverte au cutter devant le trou, grille devant la membrane, terre ouverte dans le shader du sol (`couU`).
+- Bande d'enduit du soubassement : collée au mur, angles fermés.
+- `proj14` : machine à projeter avec trémie et sacs ; `relie14` : tuyaux reliés à la toupie (`vient(1)` = sans flèche) et à la machine, qui font le tour de la maison.
+
+## Lot 22 : chauffage et eau chaude (1er janvier 2027)
+- `per14` : tube PER rouge mat, marqué. `heat()` : plan projeté au sol (`plan14`), `undo()` rembobine (bouton A tenu).
+- Pompe à chaleur : le mur se perce en premier.
+- Ballon : `etabli14`, `cuivre14` (couper, ébavurer, cintrer, décapant, chalumeau, étain, porter, fixer), `planC14` dessine le plan, outil `cintreuse`.
+
+## Lot 23 : toutes les étapes comparées au vrai chantier (1er janvier 2027, 21 h 43)
 Demande du joueur : vérifier toutes les étapes de toutes les maisons, surtout le placo, et faire comme en vrai. Le code porte le suffixe `19`.
 - **Ordre** (bloc « l'ordre d'un vrai chantier », après la création de `ST`, `place19(de, à, avant)`) : remblai après la dalle ; étage construit avant le carrelage et les peintures ; peinture avant ragréage et parquet ; tableau câblé après le tirage des gaines. Attention : `ST.findIndex(t)` suit toujours le nouvel ordre, ne jamais comparer à un numéro d'étape.
 - **`VRAI19[titre](L)`** : appelé par `place().init` juste après `list()`. Ajoute ou déplace des pièces et des gestes sans toucher à la fonction d'origine (cales d'enrobage, enduit noir, étais, aciers, décapant, mortier avant la pierre…).
