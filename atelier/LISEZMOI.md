@@ -226,3 +226,19 @@ Corrigé : gouttière du garage en retrait (chalet, longère, provençale, norma
 Limites connues : épandage raccourci (écrit dans le jeu) ; étage des plans libres = plan fixe du chalet ; le changement de chantier sans quitter la VR n'a jamais été essayé dans un vrai casque.
 
 Essais : `essais/lot9-*.js` (à assembler avec `mk.py`).
+
+## Les 30 points (1er janvier 2027, fin d'après-midi)
+Demandés par le joueur (« Fais tout ça »). Sources à titre de mémoire dans `atelier/morceaux/lot10/` ; on modifie `chantier.html` directement. Modules placés juste avant l'ordinateur du bureau, sauf `REG10` (avant les sons).
+
+- **Socle** : `sites10` (lieux où l'on marche : `sol(a,b,y)`, `bloc(a,b,r,y)`, `dedans`), `echaf10` (échafaudage à plusieurs niveaux, échelle = `choses`), `grue10` (grue à tour radiocommandée), `chant10` (liste des grands chantiers ; `ajoute`, `lance`, `reprend` au chargement), `hisse10` (changer de niveau).
+- **`mini8`** : gestes en plus `grue` et `fait` (consigne) ; `aide(n)`, `mord(p,r)` (godet), `suitV` (en conduisant) ; `terre:1` = plus rapide avec la mini-pelle ; `nv:1` = pas visible au départ.
+- **Plan libre** : `libre8` (trois terrains au sud du Chemin des Champs, clé `chantier-libre`), `bati10.etapes(P,o)` fabrique les étapes d'après le plan, `bati10.marche` où l'on marche. Plan = `{l,p,et,sol,mur,toit,mez,clim,cf,tu,cuis,N:[{M:murs,O:ouvertures,F:meubles}]}`, la rue est en +z. `pieces10` trouve les pièces, `verif10` dit ce qui manque. L'immeuble (`PIMM`) utilise le même générateur.
+- **Rénovations** : ravalement `ite`, toit `vtoit`, mur porteur `agrandir`, assainissement `epandage` (45 m de drains), boutique `bout_f` puis `bout_i` (`bout10`).
+- **Entreprise** : `ident10` (nom, couleurs, logo), `chef10` (ordres, niveaux, spécialités), `GE10` (gestes), `rem10` (remorque et mini-pelle), `soin10` (entretien, ralentit l'engin sous 40 %).
+- **Ville** : `passant10`/`marche10`, `chien10`, `betes10`, `habitant10`, commerces dans `salles8` (`rue:1` = porte côté rue), `vies10` (maisons vendues ou finies), `client10` (visites, demandes, primes).
+- **Confort** : `REG10`, `main10` (gaucher : les manettes échangent leur rôle), `tourne10`, `voile10`, `copie8` (IndexedDB `cle-en-main` + fichier), `fluide10` (chiffres lus au casque par lieu, allège et remonte tout seul), `ecole10` (apprentissage).
+- **Vieille maison** : échafaudage caché pendant la démolition, puis à monter (`ech_ruine…` dans `chantier-missions`).
+
+Limites : les maisons au plan libre ont 27 à 44 étapes plus courtes que les 170 des autres ; les anciens terrains gardent leur largeur de 14,70 m ; l'épandage des maisons du mode histoire reste raccourci, le complet est chez Mme Kaya ; dans l'immeuble, seul le rez-de-chaussée se finit à la main ; rien n'a été essayé dans un vrai casque.
+
+Essais (avec `mk.py`) : `lot10-ch.js` (I=chantiers, PL=plan), `lot10-marche.js` (pièces à pied), `lot10-port.js` (pièces à portée), `lot10-vue.js`, `lot10-div.js`, `lot10-vr.js`, `lot10-ru.js` (RUI=1), `lot10-rep.js` (reprise et fichier), `lot10-pf.js` (dessins par image).
