@@ -337,3 +337,8 @@ Demandé par le joueur : 17 des 50 idées de `claude/50-points-physique-pose.md`
 - Cours anglaises : membrane ouverte au cutter devant le trou, grille devant la membrane, terre ouverte dans le shader du sol (`couU`).
 - Bande d'enduit du soubassement : collée au mur, angles fermés.
 - `proj14` : machine à projeter avec trémie et sacs ; `relie14` : tuyaux reliés à la toupie (`vient(1)` = sans flèche) et à la machine, qui font le tour de la maison.
+
+## Lot 22 : chauffage et eau chaude (1er janvier 2027)
+- `per14` : tube PER rouge mat, marqué. `heat()` : plan projeté au sol (`plan14`), `undo()` rembobine (bouton A tenu).
+- Pompe à chaleur : le mur se perce en premier.
+- Ballon : `etabli14`, `cuivre14` (couper, ébavurer, cintrer, décapant, chalumeau, étain, porter, fixer), `planC14` dessine le plan, outil `cintreuse`.
