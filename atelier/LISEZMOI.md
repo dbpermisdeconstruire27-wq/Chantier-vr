@@ -173,3 +173,24 @@ Demandes du joueur, à la voix : escalier « toujours en bug », planche mal dé
 - **Bottes** : table `BOTTE` (nom, quantité, mot). `livraison.lots` regroupe, `botte()` dessine, `livraison.bot` = on porte une botte ; on pose les pièces directement depuis elle. Essai : `bottes.js`.
 - **Formes** : `PT9` = pente du toit, plafond et largeur de l'étage par maison. `EXT9` / `ext9()` = volume en plus : véranda (familiale), grange (longère), tour carrée (villa), lucarnes et souche (normande), après « Terrasse en bois » (lucarnes après « Fenêtres de toit »). Meubles de l'étage propres à chaque maison dans `finir7`.
 - Limite : les murs du rez-de-chaussée gardent la même largeur (14,70 m) et les WC la même place dans les cinq maisons à toit en pente.
+
+## Fluidité, prises en main, charges à deux mains (1er janvier 2027)
+
+Fluidité (`voir7`, `tranche7`, `tour7`, `leger7`, `fps7`) :
+- `voir7.neuf` retire pour de bon ce qui est enterré ou coulé (calque 30) ; `voir7.pas` saute (`o.occ7`) les paquets cachés par un mur, une cloison ou le plafond (`cache(a,b)`, marges larges), les meubles vus de plus de 9 m dehors, et la pente de toit opposée. Tuiles : par morceaux, forme simple au loin. `petit9` lit `occ7`.
+- Les paquets de `fonte` sont coupés par pièce au rez-de-chaussée.
+- `tranche7` : au casque, la carte d'ombres est refaite en 6 images dans une carte cachée, puis échangée.
+- `tour7` : arbres, haies et maisons voisines découpés en 8 secteurs.
+- `CASQUE` (navigateur du Quest, ou `?casque` dans l'adresse) : ombre en 4 lectures, filtrage 4, moins de cailloux. Finesse de départ 0,85.
+- Les lampes éteintes ou hors de portée ne coûtent plus rien (branche dans `lights_fragment_begin`).
+- `fps7` : images par seconde en haut du téléphone ; Réglages, « Compteur d'images au poignet ».
+- Mesure simulée, maison finie : de 1,3 à 1,8 million de triangles par œil à 0,6 à 0,8 dedans ; la vue de façade passe de 2,3 à 1,0. Ombres : de 900 dessins d'un coup à environ 80 par image. Jamais mesuré dans un vrai casque.
+- Essais : `flu.js` (dessins, triangles), `occ.js` (l'image change-t-elle quand on saute ?), `tri.js`, `ombre2.js`, `dehors.js` (pièces qui dépassent des murs).
+
+Outils (`POSE7`, bloc « outils refaits » après `TIP`) : `POSE7[outil]=[angle du manche, fermeture, gâchette, roulis, pouce]`. Le centre de la poignée est à (0, -0,0045, 0,0185) pour une prise pistolet. `gach7` est la gâchette mobile, `h.index(u)` plie l'index. Si on change une forme, changer aussi `TIP`. Photos : `prise.sh visseuse,scie`.
+
+Charges (`porte2`) : pièce de plus de 90 cm ou de 12 kg. À une main elle pique, balance et tombe si elle reste trop penchée 1 s ; l'autre main posée dessous la tient. On lâche en relâchant la poignée ou d'un geste vif. Essai : `placo.js`.
+
+Laser (`ligne7`) : trait de niveau sur les quatre murs et aplomb devant.
+
+Chantier : treillis de dalle selon la profondeur de chaque maison (`rangT`), évent des WC sur le toit, détecteur de fumée, gouttière à 5 mm par mètre, joint de fenêtre au mastic (mousse en bombe refusée par le DTU 36.5).
