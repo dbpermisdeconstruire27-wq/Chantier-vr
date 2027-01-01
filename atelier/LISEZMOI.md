@@ -194,3 +194,5 @@ Charges (`porte2`) : pièce de plus de 90 cm ou de 12 kg. À une main elle pique
 Laser (`ligne7`) : trait de niveau sur les quatre murs et aplomb devant.
 
 Chantier : treillis de dalle selon la profondeur de chaque maison (`rangT`), évent des WC sur le toit, détecteur de fumée, gouttière à 5 mm par mètre, joint de fenêtre au mastic (mousse en bombe refusée par le DTU 36.5).
+
+Engins (même jour) : pelleteuse et petit camion refaits avec `F7.prof` (silhouette de côté extrudée, angles arrondis), pneus `pneu7` et jantes `jante7` légers pour tous les engins, Manitou détaillé. Les cotes de conduite, le godet, le siège et les points de prise n'ont pas bougé. Photos : `eng.sh`.
