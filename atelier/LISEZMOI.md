@@ -20,7 +20,7 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 
 ## Demandes permanentes
 - Pas d'équipements de sécurité à mettre (casque, lunettes, masque) : refusé le 28 décembre 2026.
-- Pas de budget ni de commandes payantes, pas de contrôles officiels (étanchéité, Consuel), pas de retour un an après : refusé le 28 décembre 2026.
+- Pas de contrôles officiels (étanchéité, Consuel), pas de retour un an après : refusé le 28 décembre 2026. La trésorerie et les achats au bureau sont demandés depuis le 1er janvier 2027.
 - Pas de collègue de chantier : le joueur n'en veut pas (28 décembre 2026).
 - Réponses en français, courtes, mots simples, sans jargon. Prévenir à chaque mise en ligne. Dire que rien n'est essayé dans un vrai casque.
 - Vrais gestes pour chaque tâche, rien à distance ni à travers les murs (sauf les outils, qui arrivent par le téléphone : demandé le 28 décembre au soir), pièces une par une, vrais bruits, plan sur la table, méthode et normes françaises, jeu qui prend son temps, ni score ni chronomètre. Aucune vraie marque.
@@ -110,7 +110,7 @@ Jeu VR de construction pour Meta Quest 3S. Tout le jeu tient dans `atelier/chant
 - Essais : `lacher.js` (rien ne reste collé, toutes étapes), `telephone.js`, `prises.js`, `commandes.js`, `photo.sh '[["nom","étape",[oeil],[cible],angle,"code"]]'`.
 
 ## Retours du joueur, nuit du 28 au 29 décembre 2026
-- **Plus de journées, de nuit, de pluie, de gel ni de séchage** : `jour` et `meteo` n'existent plus, la colle et le joint ne durcissent plus. Ne pas les remettre sans accord.
+- **Plus de pluie, de gel ni de séchage** (le jour et la nuit sont revenus le 1er janvier 2027, à sa demande) : `jour` et `meteo` n'existent plus, la colle et le joint ne durcissent plus. Ne pas les remettre sans accord.
 - **Tenue en main (casque)** : `held.pz` = sens de la main (`mainM`) : `marteau`, `seau`, `barre7` (dans le poing), `plat7` (sur la paume), `agglo7` (par l'arête), `taloche7`. `tenir7` choisit selon la forme de la pièce livrée. `pendu`/`pendule` : seau pendu par sa poignée. Le retard dû au poids (`poids`) se calcule autour du joueur : marcher au joystick ne décroche plus rien.
 - **`poing(c)`** sur une étape : la poignée lâche ou reprend (seau, sac, agglo). `rendre()` : agglo reposé sur sa palette.
 - **Coupe au cutter** : un point avec `lig:()=>[a,b]` se coupe en suivant une ligne (`ligneQ`, `trait7`).
@@ -196,3 +196,16 @@ Laser (`ligne7`) : trait de niveau sur les quatre murs et aplomb devant.
 Chantier : treillis de dalle selon la profondeur de chaque maison (`rangT`), évent des WC sur le toit, détecteur de fumée, gouttière à 5 mm par mètre, joint de fenêtre au mastic (mousse en bombe refusée par le DTU 36.5).
 
 Engins (même jour) : pelleteuse et petit camion refaits avec `F7.prof` (silhouette de côté extrudée, angles arrondis), pneus `pneu7` et jantes `jante7` légers pour tous les engins, Manitou détaillé. Les cotes de conduite, le godet, le siège et les points de prise n'ont pas bougé. Photos : `eng.sh`.
+
+## Ville, dépôt, heure, bureau et plans libres (1er janvier 2027, après-midi)
+Demandes du joueur, à la voix : vrai menu, mode histoire avec l'avancement de chaque maison, toutes les maisons dans une même ville, camion benne, dépôt avec engins, vrai temps (9 h, soir, nuit, une journée = 4 heures réelles), fosses éloignées, ville cinq fois plus grande que le premier essai, bureau avec ordinateur, trésorerie, achat de terrains et de vieilles maisons, plans dessinés par lui.
+- **Nom** : `JEU` = Clé en Main, `VILLE` = Saint-Mortier. Menu : `page8(1..5)`.
+- **Ville** : tout est dessiné autour de la maison ouverte. `PL8` = place de chaque maison, `OV` = place de la maison ouverte, `RU8` rues, `AV9` avenues, `XM8` demi-largeur (450 m), `DP8` dépôt. Dans `quartier`, `wx`/`wz` passent de la ville au monde, `DEC` décale un morceau entier. L'ancien relief de chaque maison n'est plus dessiné.
+- **Modèles répétés** : `modele(f,N)` dessine une fois, `poseM` pose ; `pose8` n'envoie que ce qui est proche et devant. Le reste est fondu par carrés de 64 m, caché au loin (`LOIN8`, `loin8`).
+- **En ville** (`ville.actif()`) : `step` passe par `ville.step`, rien du chantier ne tourne. `BK` = blocs qu'on ne traverse pas. Camion `cam8`, chariot `fen`, palettes `pal8`, quai `quai`, `decharge` (grue), `stock` (matériaux déjà sur place) ; `servir` lance `livraison.commande(1)`. Se faire livrer marche toujours.
+- **Changer de maison** : la page se recharge (`ville.aller`) ; au casque il faut rappuyer sur « Jouer en VR ».
+- **Heure** : `HJ`, `heure` (dôme du ciel, soleil, lune, réverbères, lampe frontale). `HJ.vit` = vitesse. `lightProbe[3].x` = force du jour dans le shader. Les ombres peintes se recalculent (`quartier.ombres`).
+- **Bureau** : `caisse` (1 400 € par étape finie dans le mode histoire, 60 000 € au départ), `ordi8` (écran 1280 × 800, touché du doigt au casque, ouvert en grand sur écran).
+- **Plans libres** : `PERSO8` (choix gardés), `persoPlan` (choix vers `plan8`), `ouv8` (fenêtres), `ORD8` (ordre des pièces), `FAB8` du joueur dans `t_fab`. Les vieilles maisons commencent à « Dresser la charpente ».
+- **Fosse** : `SF7`, `XE7`, `ZE7` ; bord du trou à 5,20 m du mur arrière, quatre tranchées de 4 m.
+- Essais : `ville-vues.js` (V=vues), `ville-tournee.js`, `ville-casque.js`, `bureau.js`, `plans-perso.sh` (six plans, toutes les étapes). Les anciens essais qui partent du chantier doivent faire `setV(0,14,0,0)` après `begin`.
