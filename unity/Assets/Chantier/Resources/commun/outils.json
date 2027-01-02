@@ -910,6 +910,16 @@
    ]
   },
   {
+   "nom": "pelleteuse",
+   "triangles": 18744,
+   "parties": []
+  },
+  {
+   "nom": "pelleM",
+   "triangles": 1912,
+   "parties": []
+  },
+  {
    "nom": "benne",
    "triangles": 29930,
    "parties": []
