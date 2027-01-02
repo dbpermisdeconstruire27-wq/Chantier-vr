@@ -1,0 +1,1 @@
+{ "name": "Chantier.Editeur", "rootNamespace": "Chantier", "references": ["Chantier.Moteur", "Chantier.Jeu"], "includePlatforms": ["Editor"], "autoReferenced": true }

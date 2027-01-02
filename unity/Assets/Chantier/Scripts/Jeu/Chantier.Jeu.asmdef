@@ -1,0 +1,1 @@
+{ "name": "Chantier.Jeu", "rootNamespace": "Chantier", "references": ["Chantier.Moteur"], "autoReferenced": true }

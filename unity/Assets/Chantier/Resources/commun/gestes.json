@@ -1,0 +1,508 @@
+{
+ "gestes": [
+  {
+   "nom": "lscie",
+   "titre": "Coupe",
+   "aide": "garde appuyé et scie le long du trait",
+   "duree": 1,
+   "mouvement": false
+  },
+  {
+   "nom": "ligne",
+   "titre": "Coupe",
+   "aide": "garde appuyé et tire le cutter le long de la ligne",
+   "duree": 1,
+   "mouvement": false
+  },
+  {
+   "nom": "scie",
+   "titre": "Trait",
+   "aide": "garde appuyé et avance la scie sauteuse",
+   "duree": 0.42,
+   "mouvement": false
+  },
+  {
+   "nom": "perce",
+   "titre": "Trou",
+   "aide": "garde appuyé et perce bien droit",
+   "duree": 1.7,
+   "mouvement": false
+  },
+  {
+   "nom": "mortier",
+   "titre": "Mortier",
+   "aide": "garde appuyé et bouche autour du tuyau",
+   "duree": 0.8,
+   "mouvement": false
+  },
+  {
+   "nom": "pointe",
+   "titre": "Pointe",
+   "aide": "plaque le cloueur et tire",
+   "duree": 0,
+   "mouvement": false
+  },
+  {
+   "nom": "soude",
+   "titre": "Soudure",
+   "aide": "garde appuyé et suis le bord avec le fer",
+   "duree": 0.42,
+   "mouvement": false
+  },
+  {
+   "nom": "enduit",
+   "titre": "Bande",
+   "aide": "garde appuyé et lisse avec le couteau",
+   "duree": 0.8,
+   "mouvement": false
+  },
+  {
+   "nom": "bouche",
+   "titre": "Trou",
+   "aide": "bouche avec le couteau à enduire",
+   "duree": 0.28,
+   "mouvement": false
+  },
+  {
+   "nom": "niv",
+   "titre": "Niveau",
+   "aide": "garde appuyé et cale jusqu'à la bulle au milieu",
+   "duree": 1.6,
+   "mouvement": false
+  },
+  {
+   "nom": "serre",
+   "titre": "Borne",
+   "aide": "garde appuyé et tourne le tournevis",
+   "duree": 0.6,
+   "mouvement": false
+  },
+  {
+   "nom": "brase",
+   "titre": "Té",
+   "aide": "garde la flamme dessus",
+   "duree": 1.6,
+   "mouvement": false
+  },
+  {
+   "nom": "etain",
+   "titre": "Étain",
+   "aide": "touche le joint avec le fil",
+   "duree": 1,
+   "mouvement": false
+  },
+  {
+   "nom": "coule",
+   "titre": "Béton",
+   "aide": "garde appuyé et penche le seau",
+   "duree": 1.7,
+   "mouvement": false
+  },
+  {
+   "nom": "lisse",
+   "titre": "Enduit",
+   "aide": "garde appuyé et frotte avec la taloche",
+   "duree": 1.6,
+   "mouvement": false
+  },
+  {
+   "nom": "colle",
+   "titre": "Colle",
+   "aide": "garde appuyé et tourne le pinceau",
+   "duree": 0.9,
+   "mouvement": false
+  },
+  {
+   "nom": "coupe",
+   "titre": "Coupe",
+   "aide": "garde appuyé et tire le cutter",
+   "duree": 0.55,
+   "mouvement": false
+  },
+  {
+   "nom": "vis",
+   "titre": "Vis",
+   "aide": "garde appuyé pour visser",
+   "duree": 0.85,
+   "mouvement": false
+  },
+  {
+   "nom": "clou",
+   "titre": "Clou",
+   "aide": "frappe",
+   "duree": 0,
+   "mouvement": false
+  },
+  {
+   "nom": "piquet",
+   "titre": "Piquet",
+   "aide": "frappe",
+   "duree": 0,
+   "mouvement": false
+  },
+  {
+   "nom": "tape",
+   "titre": "Lame",
+   "aide": "tape pour serrer",
+   "duree": 0,
+   "mouvement": false
+  },
+  {
+   "nom": "lig",
+   "titre": "Ligature",
+   "aide": "garde appuyé pour serrer",
+   "duree": 0.8,
+   "mouvement": false
+  },
+  {
+   "nom": "joint",
+   "titre": "Joint",
+   "aide": "garde appuyé et longe le cadre",
+   "duree": 0.13,
+   "mouvement": false
+  },
+  {
+   "nom": "marque",
+   "titre": "Trait",
+   "aide": "garde appuyé et marque au crayon",
+   "duree": 0.6,
+   "mouvement": false
+  },
+  {
+   "nom": "sciem",
+   "titre": "Coupe",
+   "aide": "garde appuyé et scie sur le trait",
+   "duree": 2.2,
+   "mouvement": true
+  },
+  {
+   "nom": "ebav",
+   "titre": "Bavures",
+   "aide": "garde appuyé et tourne dans le tube",
+   "duree": 1,
+   "mouvement": false
+  },
+  {
+   "nom": "emboite",
+   "titre": "Emboîter",
+   "aide": "garde appuyé et pousse jusqu'au bout",
+   "duree": 1.1,
+   "mouvement": true
+  },
+  {
+   "nom": "pente",
+   "titre": "Pente",
+   "aide": "garde appuyé et règle : 1 à 3 cm par mètre",
+   "duree": 1.8,
+   "mouvement": false
+  },
+  {
+   "nom": "accroche",
+   "titre": "Mètre",
+   "aide": "accroche le bout ici",
+   "duree": 0.4,
+   "mouvement": false
+  },
+  {
+   "nom": "lis",
+   "titre": "Mètre",
+   "aide": "tire jusqu'ici et lis la cote",
+   "duree": 1.1,
+   "mouvement": false
+  },
+  {
+   "nom": "tron",
+   "titre": "Coupe",
+   "aide": "règle sur la même graduation, puis garde appuyé",
+   "duree": 1.5,
+   "mouvement": false
+  },
+  {
+   "nom": "peigne",
+   "titre": "Colle",
+   "aide": "garde appuyé et étale au peigne",
+   "duree": 1,
+   "mouvement": false
+  },
+  {
+   "nom": "ruban",
+   "titre": "Ruban",
+   "aide": "garde appuyé et longe le bord",
+   "duree": 0.45,
+   "mouvement": false
+  },
+  {
+   "nom": "aplomb",
+   "titre": "Aplomb",
+   "aide": "garde appuyé et règle le poteau droit",
+   "duree": 1.6,
+   "mouvement": false
+  },
+  {
+   "nom": "creuse",
+   "titre": "Trou",
+   "aide": "garde appuyé et creuse",
+   "duree": 1.6,
+   "mouvement": false
+  },
+  {
+   "nom": "arrose",
+   "titre": "Arroser",
+   "aide": "garde appuyé et verse",
+   "duree": 1.6,
+   "mouvement": false
+  },
+  {
+   "nom": "tasse",
+   "titre": "Sable",
+   "aide": "garde appuyé et tire au râteau",
+   "duree": 1,
+   "mouvement": false
+  },
+  {
+   "nom": "incise",
+   "titre": "Trait",
+   "aide": "règle sur la même graduation, puis garde appuyé",
+   "duree": 1.1,
+   "mouvement": false
+  },
+  {
+   "nom": "genou",
+   "titre": "Casse",
+   "aide": "un coup de genou : garde appuyé",
+   "duree": 0.8,
+   "mouvement": false
+  },
+  {
+   "nom": "carton",
+   "titre": "Carton",
+   "aide": "garde appuyé et coupe le carton derrière",
+   "duree": 0.8,
+   "mouvement": false
+  },
+  {
+   "nom": "casse",
+   "titre": "Casse",
+   "aide": "appuie doucement et lâche entre 55 et 80 %",
+   "duree": 1.4,
+   "mouvement": false
+  },
+  {
+   "nom": "croise",
+   "titre": "Croisillons",
+   "aide": "glisse-les dans les joints",
+   "duree": 0.45,
+   "mouvement": false
+  },
+  {
+   "nom": "cale",
+   "titre": "Cale",
+   "aide": "glisse la cale sous le cadre",
+   "duree": 0.5,
+   "mouvement": false
+  },
+  {
+   "nom": "agrafe",
+   "titre": "Agrafe",
+   "aide": "appuie et plaque",
+   "duree": 0.3,
+   "mouvement": false
+  },
+  {
+   "nom": "rubanh",
+   "titre": "Adhésif",
+   "aide": "garde appuyé et marouflé bien à plat",
+   "duree": 1,
+   "mouvement": false
+  },
+  {
+   "nom": "cordon",
+   "titre": "Colle",
+   "aide": "garde appuyé et tire un cordon derrière",
+   "duree": 1.6,
+   "mouvement": false
+  },
+  {
+   "nom": "noie",
+   "titre": "Treillis",
+   "aide": "garde appuyé et noie-le dans l'enduit",
+   "duree": 1,
+   "mouvement": false
+  },
+  {
+   "nom": "silicone",
+   "titre": "Joint",
+   "aide": "garde appuyé jusqu'au bout du cordon",
+   "duree": 2,
+   "mouvement": false
+  },
+  {
+   "nom": "onglet",
+   "titre": "Onglet",
+   "aide": "garde appuyé et scie à 45°",
+   "duree": 1.2,
+   "mouvement": false
+  },
+  {
+   "nom": "scelle",
+   "titre": "Scellement",
+   "aide": "garde appuyé et bourre le mortier",
+   "duree": 1.2,
+   "mouvement": false
+  },
+  {
+   "nom": "cintre",
+   "titre": "Coude",
+   "aide": "garde appuyé et fais tourner la cintreuse",
+   "duree": 1.8,
+   "mouvement": false
+  },
+  {
+   "nom": "sciec",
+   "titre": "Coupe",
+   "aide": "garde appuyé et suis le trait avec la circulaire",
+   "duree": 1,
+   "mouvement": false
+  },
+  {
+   "nom": "mortm",
+   "titre": "Mortaise",
+   "aide": "garde appuyé et enfonce la mortaiseuse",
+   "duree": 2.6,
+   "mouvement": false
+  },
+  {
+   "nom": "perceb",
+   "titre": "Trou",
+   "aide": "garde appuyé et perce le bois",
+   "duree": 1.1,
+   "mouvement": false
+  },
+  {
+   "nom": "glisse14",
+   "titre": "À la main",
+   "aide": "garde appuyé et mets la pièce en place",
+   "duree": 0.5,
+   "mouvement": false
+  },
+  {
+   "nom": "scietuile",
+   "titre": "Coupe",
+   "aide": "garde appuyé et coupe à la disqueuse",
+   "duree": 1.4,
+   "mouvement": false
+  },
+  {
+   "nom": "verse",
+   "titre": "Verser",
+   "aide": "garde appuyé et verse",
+   "duree": 1.5,
+   "mouvement": false
+  },
+  {
+   "nom": "dame",
+   "titre": "Compacter",
+   "aide": "garde appuyé et avance avec la plaque",
+   "duree": 1.5,
+   "mouvement": false
+  },
+  {
+   "nom": "mortaise",
+   "titre": "Mortaise",
+   "aide": "garde appuyé et creuse au ciseau",
+   "duree": 1.3,
+   "mouvement": false
+  },
+  {
+   "nom": "plante",
+   "titre": "Planter",
+   "aide": "garde appuyé et tasse la terre",
+   "duree": 0.9,
+   "mouvement": false
+  },
+  {
+   "nom": "remplit",
+   "titre": "Eau",
+   "aide": "garde appuyé : ça se remplit",
+   "duree": 2.4,
+   "mouvement": false
+  },
+  {
+   "nom": "charge",
+   "titre": "Charger",
+   "aide": "garde appuyé",
+   "duree": 1.2,
+   "mouvement": false
+  },
+  {
+   "nom": "pipe24",
+   "titre": "Évacuation",
+   "aide": "garde appuyé et emboîte à fond",
+   "duree": 1.1,
+   "mouvement": false
+  },
+  {
+   "nom": "pousse24",
+   "titre": "Mise en place",
+   "aide": "garde appuyé et pousse jusqu'à sa place",
+   "duree": 0.9,
+   "mouvement": false
+  },
+  {
+   "nom": "ardoise24",
+   "titre": "Ardoise",
+   "aide": "garde appuyé : elle glisse dans son crochet",
+   "duree": 0.6,
+   "mouvement": false
+  },
+  {
+   "nom": "ponce24",
+   "titre": "Joint",
+   "aide": "garde appuyé et ponce en rond",
+   "duree": 0.9,
+   "mouvement": false
+  },
+  {
+   "nom": "brosse24",
+   "titre": "Joint",
+   "aide": "garde appuyé et brosse la chaux en trop",
+   "duree": 0.8,
+   "mouvement": false
+  },
+  {
+   "nom": "toile19",
+   "titre": "Toile émeri",
+   "aide": "garde appuyé et frotte : le cuivre doit briller",
+   "duree": 1,
+   "mouvement": false
+  },
+  {
+   "nom": "flux19",
+   "titre": "Décapant",
+   "aide": "garde appuyé et passe le pinceau tout autour",
+   "duree": 0.9,
+   "mouvement": false
+  },
+  {
+   "nom": "plaque19",
+   "titre": "Membrane",
+   "aide": "garde appuyé et plaque-la sur le ruban",
+   "duree": 0.8,
+   "mouvement": false
+  },
+  {
+   "nom": "glisse13",
+   "titre": "Glisser",
+   "aide": "garde appuyé et pousse la pièce jusqu'à sa place",
+   "duree": 0.9,
+   "mouvement": false
+  },
+  {
+   "nom": "recale13",
+   "titre": "Aplomb",
+   "aide": "il a bougé au serrage : petits coups jusqu'à la bulle au milieu",
+   "duree": 0,
+   "mouvement": false
+  }
+ ]
+}

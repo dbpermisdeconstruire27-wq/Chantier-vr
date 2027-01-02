@@ -1,0 +1,918 @@
+{
+ "outils": [
+  {
+   "nom": "rateau",
+   "fichier": "rateau",
+   "bout": [
+    0,
+    0,
+    -0.2
+   ],
+   "taille": [
+    0.66,
+    0.1249,
+    1.612
+   ],
+   "triangles": 684
+  },
+  {
+   "nom": "pelle",
+   "fichier": "pelle",
+   "bout": [
+    0,
+    0,
+    -0.2
+   ],
+   "taille": [
+    0.2415,
+    0.1227,
+    1.4775
+   ],
+   "triangles": 1912
+  },
+  {
+   "nom": "lance",
+   "fichier": "lance",
+   "bout": [
+    0,
+    0,
+    -0.2
+   ],
+   "taille": [
+    0.904,
+    1.6009,
+    2.0616
+   ],
+   "triangles": 576
+  },
+  {
+   "nom": "taloche",
+   "fichier": "taloche",
+   "bout": [
+    0,
+    -0.079,
+    0.02
+   ],
+   "taille": [
+    0.16,
+    0.085,
+    0.34
+   ],
+   "triangles": 756
+  },
+  {
+   "nom": "truelle",
+   "fichier": "truelle",
+   "bout": [
+    0,
+    -0.012,
+    -0.24
+   ],
+   "taille": [
+    0.1041,
+    0.1077,
+    0.3642
+   ],
+   "triangles": 3848
+  },
+  {
+   "nom": "marteau",
+   "fichier": "marteau",
+   "bout": [
+    0,
+    -0.055,
+    -0.235
+   ],
+   "taille": [
+    0.0262,
+    0.107,
+    0.3243
+   ],
+   "triangles": 2124
+  },
+  {
+   "nom": "visseuse",
+   "fichier": "visseuse",
+   "bout": [
+    0,
+    0.0819,
+    -0.209
+   ],
+   "taille": [
+    0.0604,
+    0.2128,
+    0.2731
+   ],
+   "triangles": 3470
+  },
+  {
+   "nom": "rouleau",
+   "fichier": "rouleau",
+   "bout": [
+    0,
+    0,
+    -0.3
+   ],
+   "taille": [
+    0.2736,
+    0.0682,
+    0.434
+   ],
+   "triangles": 1304
+  },
+  {
+   "nom": "cle",
+   "fichier": "cle",
+   "bout": [
+    0,
+    -0.012,
+    -0.2
+   ],
+   "taille": [
+    0.0361,
+    0.0881,
+    0.4249
+   ],
+   "triangles": 3761
+  },
+  {
+   "nom": "pince",
+   "fichier": "pince",
+   "bout": [
+    0,
+    -0.012,
+    -0.2
+   ],
+   "taille": [
+    0.0691,
+    0.0224,
+    0.2247
+   ],
+   "triangles": 3177
+  },
+  {
+   "nom": "pistolet",
+   "fichier": "pistolet",
+   "bout": [
+    0,
+    0.07,
+    -0.318
+   ],
+   "taille": [
+    0.059,
+    0.1866,
+    0.4818
+   ],
+   "triangles": 2332
+  },
+  {
+   "nom": "cutter",
+   "fichier": "cutter",
+   "bout": [
+    0,
+    -0.019,
+    -0.158
+   ],
+   "taille": [
+    0.021,
+    0.0275,
+    0.2586
+   ],
+   "triangles": 980
+  },
+  {
+   "nom": "projeteuse",
+   "fichier": "projeteuse",
+   "bout": [
+    0,
+    0,
+    -0.2
+   ],
+   "taille": [
+    0.2105,
+    1.4882,
+    0.5953
+   ],
+   "triangles": 2812
+  },
+  {
+   "nom": "seau",
+   "fichier": "seau",
+   "bout": [
+    0,
+    -0.1,
+    -0.12
+   ],
+   "taille": [
+    0.3022,
+    0.431,
+    0.3022
+   ],
+   "triangles": 2274
+  },
+  {
+   "nom": "colle",
+   "fichier": "colle",
+   "bout": [
+    0,
+    -0.012,
+    -0.15
+   ],
+   "taille": [
+    0.219,
+    0.119,
+    0.2
+   ],
+   "triangles": 256
+  },
+  {
+   "nom": "niveau",
+   "fichier": "niveau",
+   "bout": [
+    0,
+    0,
+    -0.2
+   ],
+   "taille": [
+    0.034,
+    0.068,
+    0.6
+   ],
+   "triangles": 144
+  },
+  {
+   "nom": "tournevis",
+   "fichier": "tournevis",
+   "bout": [
+    0,
+    -0.012,
+    -0.19
+   ],
+   "taille": [
+    0.0285,
+    0.0285,
+    0.2482
+   ],
+   "triangles": 1500
+  },
+  {
+   "nom": "touret",
+   "fichier": "touret",
+   "bout": [
+    0,
+    0,
+    -0.2
+   ],
+   "taille": [
+    0.266,
+    0.2649,
+    0.243
+   ],
+   "triangles": 2752
+  },
+  {
+   "nom": "platoir",
+   "fichier": "platoir",
+   "bout": [
+    0,
+    -0.012,
+    -0.155
+   ],
+   "taille": [
+    0.11,
+    0.0321,
+    0.2047
+   ],
+   "triangles": 60
+  },
+  {
+   "nom": "ponceuse",
+   "fichier": "ponceuse",
+   "bout": [
+    0,
+    0,
+    -0.2
+   ],
+   "taille": [
+    0.104,
+    0.082,
+    0.256
+   ],
+   "triangles": 752
+  },
+  {
+   "nom": "couteau",
+   "fichier": "couteau",
+   "bout": [
+    0,
+    -0.012,
+    -0.3
+   ],
+   "taille": [
+    0.034,
+    0.0405,
+    0.425
+   ],
+   "triangles": 228
+  },
+  {
+   "nom": "souffleur",
+   "fichier": "souffleur",
+   "bout": [
+    0,
+    0,
+    -0.2
+   ],
+   "taille": [
+    0.081,
+    0.1457,
+    0.8916
+   ],
+   "triangles": 2296
+  },
+  {
+   "nom": "telec",
+   "fichier": "telec",
+   "bout": [
+    0,
+    0,
+    -0.2
+   ],
+   "taille": [
+    0.24,
+    0.127,
+    0.15
+   ],
+   "triangles": 504
+  },
+  {
+   "nom": "bobine",
+   "fichier": "bobine",
+   "bout": [
+    0,
+    -0.034,
+    -0.13
+   ],
+   "taille": [
+    0.0561,
+    0.1088,
+    0.137
+   ],
+   "triangles": 472
+  },
+  {
+   "nom": "cloueur",
+   "fichier": "cloueur",
+   "bout": [
+    0,
+    0.076,
+    -0.245
+   ],
+   "taille": [
+    0.0724,
+    0.232,
+    0.34
+   ],
+   "triangles": 2884
+  },
+  {
+   "nom": "sauteuse",
+   "fichier": "sauteuse",
+   "bout": [
+    0,
+    -0.123,
+    -0.1
+   ],
+   "taille": [
+    0.0991,
+    0.5087,
+    0.4213
+   ],
+   "triangles": 2120
+  },
+  {
+   "nom": "perceuse",
+   "fichier": "perceuse",
+   "bout": [
+    0,
+    0.0819,
+    -0.267
+   ],
+   "taille": [
+    0.101,
+    0.2336,
+    0.3298
+   ],
+   "triangles": 3786
+  },
+  {
+   "nom": "fer",
+   "fichier": "fer",
+   "bout": [
+    0,
+    -0.022,
+    -0.255
+   ],
+   "taille": [
+    0.1786,
+    0.1051,
+    0.3525
+   ],
+   "triangles": 176
+  },
+  {
+   "nom": "crayon",
+   "fichier": "crayon",
+   "bout": [
+    0,
+    0,
+    -0.146
+   ],
+   "taille": [
+    0.011,
+    0.011,
+    0.196
+   ],
+   "triangles": 94
+  },
+  {
+   "nom": "scie",
+   "fichier": "scie",
+   "bout": [
+    0,
+    -0.065,
+    -0.2
+   ],
+   "taille": [
+    0.03,
+    0.145,
+    0.4546
+   ],
+   "triangles": 1808
+  },
+  {
+   "nom": "ebavureur",
+   "fichier": "ebavureur",
+   "bout": [
+    0,
+    -0.027,
+    -0.14
+   ],
+   "taille": [
+    0.0292,
+    0.0353,
+    0.2016
+   ],
+   "triangles": 120
+  },
+  {
+   "nom": "coupetube",
+   "fichier": "coupetube",
+   "bout": [
+    0,
+    -0.012,
+    -0.12
+   ],
+   "taille": [
+    0.0804,
+    0.022,
+    0.246
+   ],
+   "triangles": 136
+  },
+  {
+   "nom": "denudeur",
+   "fichier": "denudeur",
+   "bout": [
+    0,
+    -0.012,
+    -0.12
+   ],
+   "taille": [
+    0.0781,
+    0.0184,
+    0.2165
+   ],
+   "triangles": 120
+  },
+  {
+   "nom": "aiguille",
+   "fichier": "aiguille",
+   "bout": [
+    0,
+    0,
+    -0.2
+   ],
+   "taille": [
+    0.17,
+    0.1691,
+    0.2297
+   ],
+   "triangles": 1640
+  },
+  {
+   "nom": "balai",
+   "fichier": "balai",
+   "bout": [
+    0,
+    0,
+    -1.03
+   ],
+   "taille": [
+    0.4908,
+    1.1358,
+    1.5623
+   ],
+   "triangles": 4198
+  },
+  {
+   "nom": "chalumeau",
+   "fichier": "chalumeau",
+   "bout": [
+    0,
+    0.045,
+    -0.17
+   ],
+   "taille": [
+    0.073,
+    0.2295,
+    0.249
+   ],
+   "triangles": 404
+  },
+  {
+   "nom": "etain",
+   "fichier": "etain",
+   "bout": [
+    0,
+    0,
+    -0.19
+   ],
+   "taille": [
+    0.0604,
+    0.0159,
+    0.2302
+   ],
+   "triangles": 1584
+  },
+  {
+   "nom": "toileE",
+   "fichier": "toileE",
+   "bout": [
+    0,
+    0,
+    -0.09
+   ],
+   "taille": [
+    0.03,
+    0.006,
+    0.09
+   ],
+   "triangles": 28
+  },
+  {
+   "nom": "flux",
+   "fichier": "flux",
+   "bout": [
+    0,
+    0,
+    -0.11
+   ],
+   "taille": [
+    0.04,
+    0.0405,
+    0.1625
+   ],
+   "triangles": 140
+  },
+  {
+   "nom": "perfo",
+   "fichier": "perfo",
+   "bout": [
+    0,
+    0.0819,
+    -0.245
+   ],
+   "taille": [
+    0.0604,
+    0.2128,
+    0.3091
+   ],
+   "triangles": 3466
+  },
+  {
+   "nom": "aspirateur",
+   "fichier": "aspirateur",
+   "bout": [
+    0,
+    -0.01,
+    -0.98
+   ],
+   "taille": [
+    0.34,
+    0.1048,
+    1.1674
+   ],
+   "triangles": 296
+  },
+  {
+   "nom": "ruban",
+   "fichier": "ruban",
+   "bout": [
+    0,
+    -0.02,
+    -0.15
+   ],
+   "taille": [
+    0.047,
+    0.07,
+    0.1635
+   ],
+   "triangles": 128
+  },
+  {
+   "nom": "cisaille",
+   "fichier": "cisaille",
+   "bout": [
+    0,
+    -0.012,
+    -0.14
+   ],
+   "taille": [
+    0.0927,
+    0.023,
+    0.2622
+   ],
+   "triangles": 120
+  },
+  {
+   "nom": "scotch",
+   "fichier": "scotch",
+   "bout": [
+    0,
+    -0.05,
+    -0.08
+   ],
+   "taille": [
+    0.0427,
+    0.1313,
+    0.132
+   ],
+   "triangles": 696
+  },
+  {
+   "nom": "eponge",
+   "fichier": "eponge",
+   "bout": [
+    0,
+    -0.045,
+    -0.14
+   ],
+   "taille": [
+    0.18,
+    0.05,
+    0.11
+   ],
+   "triangles": 60
+  },
+  {
+   "nom": "beche",
+   "fichier": "beche",
+   "bout": [
+    0,
+    0,
+    -1
+   ],
+   "taille": [
+    0.18,
+    0.032,
+    1.314
+   ],
+   "triangles": 108
+  },
+  {
+   "nom": "arrosoir",
+   "fichier": "arrosoir",
+   "bout": [
+    0,
+    0.1,
+    -0.58
+   ],
+   "taille": [
+    0.2139,
+    0.2203,
+    0.5064
+   ],
+   "triangles": 3599
+  },
+  {
+   "nom": "ratisse",
+   "fichier": "ratisse",
+   "bout": [
+    0,
+    -0.02,
+    -1.18
+   ],
+   "taille": [
+    0.66,
+    0.1249,
+    1.612
+   ],
+   "triangles": 684
+  },
+  {
+   "nom": "coupecarreau",
+   "fichier": "coupecarreau",
+   "bout": [
+    0,
+    -0.069,
+    -0.13
+   ],
+   "taille": [
+    0.05,
+    0.0718,
+    0.28
+   ],
+   "triangles": 148
+  },
+  {
+   "nom": "disqueuse",
+   "fichier": "disqueuse",
+   "bout": [
+    0.05,
+    -0.073,
+    -0.15
+   ],
+   "taille": [
+    0.2487,
+    0.1294,
+    0.402
+   ],
+   "triangles": 2152
+  },
+  {
+   "nom": "camera",
+   "fichier": "camera",
+   "bout": [
+    0,
+    0.045,
+    -0.1
+   ],
+   "taille": [
+    0.09,
+    0.2397,
+    0.1443
+   ],
+   "triangles": 2226
+  },
+  {
+   "nom": "agrafeuse",
+   "fichier": "agrafeuse",
+   "bout": [
+    0,
+    -0.08,
+    -0.1
+   ],
+   "taille": [
+    0.026,
+    0.083,
+    0.216
+   ],
+   "triangles": 1188
+  },
+  {
+   "nom": "laser",
+   "fichier": "laser",
+   "bout": [
+    -0.036,
+    0.02,
+    -0.09
+   ],
+   "taille": [
+    0.07,
+    0.1289,
+    0.1165
+   ],
+   "triangles": 1844
+  },
+  {
+   "nom": "cintreuse",
+   "fichier": "cintreuse",
+   "bout": [
+    0,
+    0,
+    -0.25
+   ],
+   "taille": [
+    0.2778,
+    0.0376,
+    0.421
+   ],
+   "triangles": 940
+  },
+  {
+   "nom": "plaqueV",
+   "fichier": "plaqueV",
+   "bout": [
+    0,
+    -0.79,
+    -0.78
+   ],
+   "taille": [
+    0.36,
+    0.809,
+    1.104
+   ],
+   "triangles": 272
+  },
+  {
+   "nom": "ciseau",
+   "fichier": "ciseau",
+   "bout": [
+    0,
+    -0.012,
+    -0.21
+   ],
+   "taille": [
+    0.03,
+    0.03,
+    0.27
+   ],
+   "triangles": 60
+  },
+  {
+   "nom": "lanceJ",
+   "fichier": "lanceJ",
+   "bout": [
+    0,
+    0,
+    -0.2
+   ],
+   "taille": [
+    0.039,
+    0.0401,
+    0.295
+   ],
+   "triangles": 88
+  },
+  {
+   "nom": "circulaire",
+   "fichier": "circulaire",
+   "bout": [
+    0.045,
+    -0.128,
+    -0.1
+   ],
+   "taille": [
+    0.18,
+    0.2031,
+    0.3475
+   ],
+   "triangles": 3172
+  },
+  {
+   "nom": "mortaiseuse",
+   "fichier": "mortaiseuse",
+   "bout": [
+    0,
+    -0.268,
+    -0.1
+   ],
+   "taille": [
+    0.13,
+    0.3422,
+    0.2877
+   ],
+   "triangles": 1816
+  }
+ ],
+ "engins": [
+  {
+   "nom": "manitou",
+   "triangles": 30464,
+   "parties": [
+    "rp",
+    "PT9"
+   ]
+  },
+  {
+   "nom": "camion",
+   "triangles": 15836,
+   "parties": [
+    "cg"
+   ]
+  },
+  {
+   "nom": "toupie",
+   "triangles": 32976,
+   "parties": [
+    "dr"
+   ]
+  },
+  {
+   "nom": "benne",
+   "triangles": 29930,
+   "parties": []
+  }
+ ]
+}

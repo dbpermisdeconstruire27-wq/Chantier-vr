@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- seulement les règles du jeu : elles ne dépendent pas de Unity -->
+    <Compile Include="../Assets/Chantier/Scripts/Moteur/*.cs" />
+  </ItemGroup>
+</Project>

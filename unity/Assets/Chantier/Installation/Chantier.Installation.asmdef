@@ -1,0 +1,1 @@
+{ "name": "Chantier.Installation", "rootNamespace": "Chantier", "references": [], "includePlatforms": ["Editor"], "autoReferenced": true }
