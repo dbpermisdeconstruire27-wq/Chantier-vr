@@ -364,3 +364,22 @@ Demande du joueur : corriger la liste annoncée, puis tout revoir dans le détai
 - Corrigé au passage : bande d'écran de toit manquante dans les maisons à forte pente (`nbE`), bois qui traversait les tuiles des lucarnes, sacs de sable posés sur le puits ou la fontaine (`place24`).
 - `MOTS24` : le pourquoi des gestes, ajouté aux consignes.
 - Essais : `lot24.js` (T=[["étape",gestes,[vue]]], photos à mi-parcours et à la fin), `lot24-position.js` (pièces et gestes mal placés).
+
+## Lot 25 : ville en vrais gestes, tout pièce par pièce, fluidité, plus rien ne se traverse (nuit du 1er au 2 janvier 2027)
+Demandes : « je veux rien simplifier », « je suis à maximum 20 images par seconde », « que plus rien ne soit possible à traverser », « améliore les graphismes ». Suffixe `25`.
+- **Ville** : chaque pièce d'une mission (`mini8`) a une suite de gestes `ph` ; `G25` = dictionnaire des gestes, `R25` = règles communes, `VILLE25` = règles par chantier, `regle25(S,g,id,c)` appelée à la fin de chaque générateur, `aide25` = aides, `trace25` = mortier, vis, joints laissés par les gestes. Parties en cours : reprises par nom d'étape (`MI.ti`).
+- **Maisons** : `ECLA25` / `eclate25` posent un par un pierres, agglos, briques, ardoises, tuiles, rondins, madriers, lames de bardage et de lambris. La pièce groupée remplace les petites quand tout est posé. Vis de placo tous les 30 cm.
+- **Tas** : `droit25` couche vraiment à plat une pièce en biais (les plaques sous le toit faisaient une tour de 10 m) ; `ranger25` fait plusieurs piles de 1,20 m au plus, loin des portes et de l'endroit où l'on travaille ; `debout25` laisse arbres et plantes debout.
+- **Fluidité** :
+  - `cuit25` : la ville et les maisons voisines cuites par matière et par secteur (`voisins` au chantier, `rend` en ville). Appelé dans `step` **et** dans `ville.step`.
+  - `fonte` fond aussi les objets de la scène ; `updateMatrixWorld` ne recalcule que ce qui a bougé.
+  - `voir7.murs25` : parpaings et joints enfermés ou enterrés ; `plat25` : dalles plates ; treillis et tuyaux noyés (`enterre`) ; `sol25` : terrain allégé là où il est plat, un point sur deux vu de l'intérieur, maillage fin dès qu'on creuse. Leur ombre reste.
+  - Un paquet cuit porte `cu9` : ne jamais le refondre (ses tableaux sont vidés).
+- **Ne plus traverser** :
+  - `solide7` débordait (60 000 triangles) dans une maison meublée : tout ce qui venait après n'était plus dur. `fin9` remplace les petits triangles par un par case de 2,2 cm.
+  - `garde7.tronc` : en marche réelle, le corps suit la tête à 30 cm près ; on peut se pencher, pas passer.
+  - Outils : ils restent devant le mur ou sur la dalle, main comprise, quelle que soit leur longueur (`recule`, `sT.mx`) ; près du point à travailler ils restent à la main. Jamais l'outil d'un côté du mur et le joueur de l'autre.
+  - Aspirateur : la cuve suit le chemin du joueur (`CH25`) ; un deuxième tuyau libre (`cable12`) traversait les murs, il est supprimé.
+  - Portes d'entrée et de service : à la poignée seulement ; les portes intérieures s'ouvrent encore en les poussant.
+- **Images** : lumière du jour au pied des baies (`jour25`), ombres des pièces remontées au-dessus du parquet (elles étaient cachées dessous), feuillages éclairés des deux côtés.
+- Essais `lot25-*.js` (à assembler avec `mk.py`, `UA=1` = réglages du casque) : `vil2` et `joue` (ville), `vrai` (vraie partie : chantier, ville, retour), `cmp` + `dif.py` (photos avant/après), `tri9` (triangles par objet), `perf28`, `js`, `me` (mémoire), `trav`/`tr26` (marcher contre tout), `pen`/`asp` (outils contre mur et dalle), `cont` (l'outil touche encore ce qu'il travaille), `pile`/`tas`, `ecv` (photo à mi-pose), `gr` (pièces encore groupées). Un seul navigateur à la fois : la mémoire de la machine ne suffit pas pour deux. Rien d'essayé dans un vrai casque.

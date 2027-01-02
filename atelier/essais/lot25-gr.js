@@ -1,0 +1,4 @@
+p.setDefaultTimeout(900000);
+console.log(await p.evaluate(()=>{const g=__g,T=THREE,R=[];for(const s of g.ST)if(s.L||s.list){if(!s.L){continue}}
+for(let i=0;i<g.ST.length;i++){g.jump(i);const s=g.ST[i];if(!s.L)continue;const K={};for(const t of s.L){if(!t.o||!t.name)continue;let n=0;t.o.traverse(m=>{if(m.isMesh)n++});const pl=/^(Lot|Rang|Lit|Pan|Travée|Trois|Deux|Quatre|Six|Pierres|Briques|Tuiles|Ardoises|Lames|Lambris|Planches|Carreaux|Dalles|Pavés|Bardeaux|Madriers|Rondins|Lattes|Chevrons|Solives|Poteaux|Bacs|Panneaux|Plaques|Rouleaux|Volige|Liteaux|Bande)\b/.test(t.name);if(pl){const k=t.name.replace(/[\d,]+.*$/,'');(K[k]??=[0,t.o])[0]++}}for(const k in K){const z=new T.Box3().setFromObject(K[k][1]).getSize(g.v(0,0,0)).toArray().map(v=>v.toFixed(2));R.push(i+' '+s.t+' : '+K[k][0]+' × '+k+' '+z)}}
+return R.join('\n')}));process.exit()

@@ -1,0 +1,16 @@
+p.setDefaultTimeout(1500000);
+/* marche réelle (la tête bouge dans la pièce) contre portes, fenêtres, meubles, bord de dalle ; puis outils poussés dans les murs et la dalle */
+const PRE=()=>{const g=__g,T=THREE;g.HJ.h=12;g.leger7?.();g.R.xr.isPresenting=true;const D=g.cs[1],G=g.cs[0];for(const[c,h]of[[G,'left'],[D,'right']]){c.src={handedness:h,gamepad:{axes:[0,0,0,0],buttons:[...Array(6)].map(()=>({pressed:false})),hapticActuators:[]}};c.glove??=(()=>{const k=new T.Group();c.add(k);return k})()}g.setHand(D);window.D=D;window.G=G;
+ window.tete=(x,y,z)=>{g.cam.position.set(x,y,z);D.position.set(x+.2,y-.4,z-.35);G.position.set(x-.2,y-.4,z-.35);for(const c of[D,G]){c.bon=null;c.updateMatrix()}};
+ window.pied=(x0,z0,x1,z1)=>{g.garde7.oublie();g.setV(x0,z0,0,0);tete(0,1.65,0);for(let i=0;i<30;i++)g.step(.02);const l=Math.hypot(x1-x0,z1-z0),ux=(x1-x0)/l,uz=(z1-z0)/l;let mx=0;for(let i=0;i<l/.025+14;i++){g.cam.position.x+=ux*.025;g.cam.position.z+=uz*.025;g.step(.014);const e=g.eye();mx=Math.max(mx,(e.x-x0)*ux+(e.z-z0)*uz);if(mx>l-.05)return'PASSE'}return'arrêté '+mx.toFixed(2)+'/'+l.toFixed(2)};
+ window.outil=(k,x,z,P)=>{g.garde7.oublie();g.setV(x,z,0,0);tete(0,1.65,0);g.outils.main&&g.outils.range();g.step(.03);g.outils.O[k]?g.outils.prend(k,D):g.setHeld?.(k,g.tool[k]);for(let i=0;i<12;i++)g.step(.03);const e=g.eye(),d=P.clone().sub(e).normalize();for(let u=.3;u<=1.0001;u+=.035){const w=e.clone().lerp(P,u);D.position.copy(D.parent.worldToLocal(w.clone()));D.quaternion.setFromUnitVectors(g.v(0,0,-1),d.clone().applyQuaternion(D.parent.getWorldQuaternion(new T.Quaternion()).invert()));D.bon=null;D.updateMatrix();D.updateMatrixWorld(true);g.step(.02)}for(let i=0;i<4;i++){D.bon=null;D.updateMatrix();g.step(.02)}g.held.updateWorldMatrix(true,true);const b=new T.Box3().setFromObject(g.held);return b}};
+await p.evaluate(PRE);
+
+console.log(await p.evaluate(()=>{const g=__g,R=[];g.jump(Math.min(999,g.ST.length-1));for(let i=0;i<150;i++)g.step(.03);R.push(g.ST[g.si].t);
+ const zone=(b,k)=>0;
+ /* part du maillage de l'outil de l'autre côté du plan */
+ const dela=(ax,lim,s)=>{let n=0,t=0,mx=0;g.held.updateWorldMatrix(true,true);g.held.traverseVisible(o=>{if(!o.isMesh)return;const a=o.geometry.attributes.position,v=g.v(0,0,0);for(let i=0;i<a.count;i+=3){v.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);t++;const d=(v[ax]-lim)*s;if(d>.03){n++;mx=Math.max(mx,d)}}});return (100*n/t).toFixed(0)+' % jusqu\u2019à '+(mx*100).toFixed(0)+' cm'};
+
+ for(const k of['aspirateur','ratisse']){const o=[];for(const d of[-.9,-.6,-.4,-.2,0,.15,.35])for(const y of[1.3,.9]){outil(k,2,2.9,g.v(2.2,y,4.69+d));o.push(d+'/'+y+' '+dela('z',4.69,1))}R.push(k+' '+o.join(' | '));
+  /* on tourne sur soi avec l'outil devant, près du mur */const B=g.solide7;let pire=0;g.garde7.oublie();g.setV(2,4.1,0,0);tete(0,1.65,0);for(let i=0;i<20;i++)g.step(.03);const a0=g.rig.rotation.y;D.position.set(.15,1.05,-.35);D.quaternion.setFromEuler(new THREE.Euler(-.7,0,0));for(let i=0;i<=125;i++){D.bon=null;D.updateMatrix();g.setV(2,4.1,i*.05,0);g.cam.position.set(0,1.65,0);g.step(.02);const t=dela('z',4.69,1),n=+t.match(/à (\d+)/)[1];pire=Math.max(pire,n)}R.push('   en tournant près du mur : pire '+pire+' cm')}
+ return R.join('\n')}));process.exit()
