@@ -16,7 +16,7 @@ static class Programme
     {
         var racine = args.Length > 0 ? args[0] : Path.Combine(AppContext.BaseDirectory, "../../../../Assets/Chantier/Resources/maisons");
         var opt = new JsonSerializerOptions { IncludeFields = true };
-        foreach (var dossier in Directory.GetDirectories(racine).OrderBy(x => x))
+        foreach (var dossier in Directory.GetDirectories(racine).Where(d => File.Exists(Path.Combine(d, "etapes.json"))).OrderBy(x => x))
         {
             var m = JsonSerializer.Deserialize<MaisonDonnees>(File.ReadAllText(Path.Combine(dossier, "etapes.json")), opt);
             var chrono = new Chronologie(m);
